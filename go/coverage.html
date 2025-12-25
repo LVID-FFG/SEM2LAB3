@@ -1,0 +1,3983 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>datastructures: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">datastructures/Array.go (100.0%)</option>
+				
+				<option value="file1">datastructures/FList.go (92.1%)</option>
+				
+				<option value="file2">datastructures/LList.go (92.3%)</option>
+				
+				<option value="file3">datastructures/Queue.go (90.2%)</option>
+				
+				<option value="file4">datastructures/Stack.go (95.1%)</option>
+				
+				<option value="file5">datastructures/Tree.go (98.4%)</option>
+				
+				<option value="file6">datastructures/hashTableChain.go (92.0%)</option>
+				
+				<option value="file7">datastructures/hashTableFree.go (95.1%)</option>
+				
+				<option value="file8">datastructures/lab3.go (0.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package main
+
+type Array struct {
+        data []string
+}
+
+func NewArray() *Array <span class="cov8" title="1">{
+        return &amp;Array{
+                data: make([]string, 0),
+        }
+}</span>
+
+func (a *Array) Copy() *Array <span class="cov8" title="1">{
+        newArray := NewArray()
+        newArray.data = make([]string, len(a.data))
+        copy(newArray.data, a.data)
+        return newArray
+}</span>
+
+func (a *Array) GetSize() int <span class="cov8" title="1">{
+        return len(a.data)
+}</span>
+
+func (a *Array) GetData() []string <span class="cov8" title="1">{
+        return a.data
+}</span>
+
+func (a *Array) SetData(newData []string) <span class="cov8" title="1">{
+        a.data = newData
+}</span>
+
+func (a *Array) PushEnd(value string) <span class="cov8" title="1">{
+        a.data = append(a.data, value)
+}</span>
+
+func (a *Array) Push(value string, index int) bool <span class="cov8" title="1">{
+        if index &lt; 0 </span><span class="cov8" title="1">{
+                a.data = append([]string{value}, a.data...)
+                return true
+        }</span>
+
+        <span class="cov8" title="1">if index &gt;= len(a.data) </span><span class="cov8" title="1">{
+                a.PushEnd(value)
+                return true
+        }</span>
+
+        <span class="cov8" title="1">a.data = append(a.data[:index+1], a.data[index:]...)
+        a.data[index] = value
+        return true</span>
+}
+
+func (a *Array) Remove(index int) bool <span class="cov8" title="1">{
+        if len(a.data) == 0 </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if index &lt; 0 || index &gt;= len(a.data) </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if len(a.data) == 1 </span><span class="cov8" title="1">{
+                a.data = make([]string, 0)
+                return true
+        }</span>
+
+        <span class="cov8" title="1">a.data = append(a.data[:index], a.data[index+1:]...)
+        return true</span>
+}
+
+func (a *Array) Swap(value string, index int) bool <span class="cov8" title="1">{
+        if len(a.data) == 0 </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if index &lt; 0 || index &gt;= len(a.data) </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">a.data[index] = value
+        return true</span>
+}
+
+func (a *Array) Get(index int) (string, bool) <span class="cov8" title="1">{
+        if len(a.data) == 0 </span><span class="cov8" title="1">{
+                return "", false
+        }</span>
+
+        <span class="cov8" title="1">if index &lt; 0 || index &gt;= len(a.data) </span><span class="cov8" title="1">{
+                return "", false
+        }</span>
+
+        <span class="cov8" title="1">return a.data[index], true</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package main
+
+type FLNode struct {
+        data string
+        next *FLNode
+}
+
+func NewFLNode(val string, next *FLNode) *FLNode <span class="cov8" title="1">{
+        return &amp;FLNode{
+                data: val,
+                next: next,
+        }
+}</span>
+
+func (n *FLNode) GetData() string <span class="cov8" title="1">{
+        return n.data
+}</span>
+
+func (n *FLNode) GetNext() *FLNode <span class="cov8" title="1">{
+        return n.next
+}</span>
+
+func (n *FLNode) SetData(newData string) <span class="cov8" title="1">{
+        n.data = newData
+}</span>
+
+func (n *FLNode) SetNext(newNext *FLNode) <span class="cov8" title="1">{
+        n.next = newNext
+}</span>
+
+type FList struct {
+        head *FLNode
+}
+
+func NewFList() *FList <span class="cov8" title="1">{
+        return &amp;FList{
+                head: nil,
+        }
+}</span>
+
+func (f *FList) Copy() *FList <span class="cov8" title="1">{
+        if f.head == nil </span><span class="cov0" title="0">{
+                return NewFList()
+        }</span>
+
+        <span class="cov8" title="1">newList := NewFList()
+
+        current := f.head
+        for current != nil </span><span class="cov8" title="1">{
+                newList.AddTail(current.data)
+                current = current.next
+        }</span>
+
+        <span class="cov8" title="1">return newList</span>
+}
+
+func (f *FList) GetHead() *FLNode <span class="cov8" title="1">{
+        return f.head
+}</span>
+
+func (f *FList) SetHead(newHead *FLNode) <span class="cov0" title="0">{
+        f.head = newHead
+}</span>
+
+func (f *FList) Create(data string) bool <span class="cov8" title="1">{
+        f.head = NewFLNode(data, nil)
+        return true
+}</span>
+
+func (f *FList) GetByIndex(index int) (*FLNode, bool) <span class="cov8" title="1">{
+        current := f.head
+        currentIndex := 0
+
+        for current != nil </span><span class="cov8" title="1">{
+                if currentIndex == index </span><span class="cov8" title="1">{
+                        return current, true
+                }</span>
+                <span class="cov8" title="1">current = current.next
+                currentIndex++</span>
+        }
+
+        <span class="cov8" title="1">return nil, false</span>
+}
+
+func (f *FList) GetByData(data string) (*FLNode, bool) <span class="cov8" title="1">{
+        current := f.head
+        for current != nil </span><span class="cov8" title="1">{
+                if current.data == data </span><span class="cov8" title="1">{
+                        return current, true
+                }</span>
+                <span class="cov8" title="1">current = current.next</span>
+        }
+
+        <span class="cov8" title="1">return nil, false</span>
+}
+
+func (f *FList) GetParent(targetNode *FLNode) *FLNode <span class="cov8" title="1">{
+        if f.head == nil || f.head == targetNode </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+
+        <span class="cov8" title="1">current := f.head
+        for current.next != nil </span><span class="cov8" title="1">{
+                if current.next == targetNode </span><span class="cov8" title="1">{
+                        return current
+                }</span>
+                <span class="cov8" title="1">current = current.next</span>
+        }
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (f *FList) AddTail(data string) bool <span class="cov8" title="1">{
+        newNode := NewFLNode(data, nil)
+
+        if f.head == nil </span><span class="cov8" title="1">{
+                f.head = newNode
+                return true
+        }</span>
+
+        <span class="cov8" title="1">current := f.head
+        for current.next != nil </span><span class="cov8" title="1">{
+                current = current.next
+        }</span>
+        <span class="cov8" title="1">current.next = newNode
+        return true</span>
+}
+
+func (f *FList) AddHead(data string) bool <span class="cov8" title="1">{
+        newNode := NewFLNode(data, f.head)
+        f.head = newNode
+        return true
+}</span>
+
+func (f *FList) AddAfter(ptr *FLNode, data string) bool <span class="cov8" title="1">{
+        if ptr == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+        <span class="cov8" title="1">newNode := NewFLNode(data, ptr.next)
+        ptr.next = newNode
+        return true</span>
+}
+
+func (f *FList) AddBefore(ptr *FLNode, data string) bool <span class="cov8" title="1">{
+        if ptr == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if f.head == ptr </span><span class="cov8" title="1">{
+                return f.AddHead(data)
+        }</span>
+
+        <span class="cov8" title="1">parent := f.GetParent(ptr)
+        if parent != nil </span><span class="cov8" title="1">{
+                newNode := NewFLNode(data, ptr)
+                parent.next = newNode
+                return true
+        }</span>
+        <span class="cov0" title="0">return false</span>
+}
+
+func (f *FList) DeleteTail() bool <span class="cov8" title="1">{
+        if f.head == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if f.head.next == nil </span><span class="cov8" title="1">{
+                f.head = nil
+                return true
+        }</span>
+
+        <span class="cov8" title="1">current := f.head
+        for current.next.next != nil </span><span class="cov8" title="1">{
+                current = current.next
+        }</span>
+
+        <span class="cov8" title="1">current.next = nil
+        return true</span>
+}
+
+func (f *FList) DeleteHead() bool <span class="cov8" title="1">{
+        if f.head == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">f.head = f.head.next
+        return true</span>
+}
+
+func (fl *FList) DeleteAfter(ptr *FLNode) bool <span class="cov8" title="1">{
+        if fl.head == nil </span><span class="cov0" title="0">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if ptr == nil </span><span class="cov0" title="0">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if ptr.GetNext() == nil </span><span class="cov0" title="0">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">ptr.SetNext(ptr.GetNext().GetNext())
+        return true</span>
+}
+
+func (f *FList) DeleteBefore(ptr *FLNode) bool <span class="cov8" title="1">{
+        if f.head == ptr </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if f.head.next == ptr </span><span class="cov8" title="1">{
+                return f.DeleteHead()
+        }</span>
+
+        <span class="cov8" title="1">grandParent := f.GetParent(f.GetParent(ptr))
+        if grandParent != nil &amp;&amp; grandParent.next != nil </span><span class="cov8" title="1">{
+                grandParent.next = ptr
+                return true
+        }</span>
+        <span class="cov0" title="0">return false</span>
+}
+
+func (f *FList) DeleteData(data string) bool <span class="cov8" title="1">{
+        if f.head == nil </span><span class="cov0" title="0">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if f.head.data == data </span><span class="cov0" title="0">{
+                return f.DeleteHead()
+        }</span>
+
+        <span class="cov8" title="1">current := f.head
+        for current.next != nil </span><span class="cov8" title="1">{
+                if current.next.data == data </span><span class="cov8" title="1">{
+                        return f.DeleteAfter(current)
+                }</span>
+                <span class="cov8" title="1">current = current.next</span>
+        }
+
+        <span class="cov8" title="1">return false</span>
+}
+
+func (f *FList) Size() int <span class="cov8" title="1">{
+        count := 0
+        current := f.head
+        for current != nil </span><span class="cov8" title="1">{
+                count++
+                current = current.next
+        }</span>
+        <span class="cov8" title="1">return count</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package main
+
+type LLNode struct {
+        data     string
+        previous *LLNode
+        next     *LLNode
+}
+
+func NewLLNode(val string, prev, nxt *LLNode) *LLNode <span class="cov8" title="1">{
+        return &amp;LLNode{
+                data:     val,
+                previous: prev,
+                next:     nxt,
+        }
+}</span>
+
+func (n *LLNode) GetData() string <span class="cov8" title="1">{
+        return n.data
+}</span>
+
+func (n *LLNode) GetPrevious() *LLNode <span class="cov8" title="1">{
+        return n.previous
+}</span>
+
+func (n *LLNode) GetNext() *LLNode <span class="cov8" title="1">{
+        return n.next
+}</span>
+
+func (n *LLNode) SetData(newData string) <span class="cov8" title="1">{
+        n.data = newData
+}</span>
+
+func (n *LLNode) SetPrevious(newPrevious *LLNode) <span class="cov8" title="1">{
+        n.previous = newPrevious
+}</span>
+
+func (n *LLNode) SetNext(newNext *LLNode) <span class="cov8" title="1">{
+        n.next = newNext
+}</span>
+
+type LList struct {
+        tail *LLNode
+        head *LLNode
+}
+
+func NewLList() *LList <span class="cov8" title="1">{
+        return &amp;LList{
+                tail: nil,
+                head: nil,
+        }
+}</span>
+
+func (l *LList) Copy() *LList <span class="cov8" title="1">{
+        if l.head == nil </span><span class="cov0" title="0">{
+                return NewLList()
+        }</span>
+
+        <span class="cov8" title="1">newList := NewLList()
+
+        current := l.head
+        for current != nil </span><span class="cov8" title="1">{
+                newList.AddTail(current.data)
+                current = current.next
+        }</span>
+
+        <span class="cov8" title="1">return newList</span>
+}
+
+func (l *LList) GetTail() *LLNode <span class="cov8" title="1">{
+        return l.tail
+}</span>
+
+func (l *LList) GetHead() *LLNode <span class="cov8" title="1">{
+        return l.head
+}</span>
+
+func (l *LList) SetTail(newTail *LLNode) <span class="cov8" title="1">{
+        l.tail = newTail
+}</span>
+
+func (l *LList) SetHead(newHead *LLNode) <span class="cov8" title="1">{
+        l.head = newHead
+}</span>
+
+func (l *LList) Create(data string) bool <span class="cov8" title="1">{
+        node := NewLLNode(data, nil, nil)
+        l.head = node
+        l.tail = node
+        return true
+}</span>
+
+func (l *LList) GetByIndex(index int) (*LLNode, bool) <span class="cov8" title="1">{
+        current := l.head
+        currentIndex := 0
+
+        for current != nil </span><span class="cov8" title="1">{
+                if currentIndex == index </span><span class="cov8" title="1">{
+                        return current, true
+                }</span>
+                <span class="cov8" title="1">current = current.next
+                currentIndex++</span>
+        }
+
+        <span class="cov8" title="1">return nil, false</span>
+}
+
+func (l *LList) GetByData(data string) (*LLNode, bool) <span class="cov8" title="1">{
+        current := l.head
+        for current != nil </span><span class="cov8" title="1">{
+                if current.data == data </span><span class="cov8" title="1">{
+                        return current, true
+                }</span>
+                <span class="cov8" title="1">current = current.next</span>
+        }
+
+        <span class="cov8" title="1">return nil, false</span>
+}
+
+func (l *LList) AddTail(data string) bool <span class="cov8" title="1">{
+        newNode := NewLLNode(data, l.tail, nil)
+        if l.tail != nil </span><span class="cov8" title="1">{
+                l.tail.next = newNode
+        }</span>
+        <span class="cov8" title="1">l.tail = newNode
+
+        if l.head == nil </span><span class="cov8" title="1">{
+                l.head = newNode
+        }</span>
+        <span class="cov8" title="1">return true</span>
+}
+
+func (l *LList) AddHead(data string) bool <span class="cov8" title="1">{
+        newNode := NewLLNode(data, nil, l.head)
+
+        if l.head != nil </span><span class="cov8" title="1">{
+                l.head.previous = newNode
+        }</span>
+
+        <span class="cov8" title="1">l.head = newNode
+
+        if l.tail == nil </span><span class="cov8" title="1">{
+                l.tail = newNode
+        }</span>
+        <span class="cov8" title="1">return true</span>
+}
+
+func (l *LList) AddAfter(ptr *LLNode, data string) bool <span class="cov8" title="1">{
+        if ptr == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if ptr.next == nil </span><span class="cov8" title="1">{
+                return l.AddTail(data)
+        }</span>
+
+        <span class="cov8" title="1">newNode := NewLLNode(data, ptr, ptr.next)
+        ptr.next = newNode
+        if newNode.next != nil </span><span class="cov8" title="1">{
+                newNode.next.previous = newNode
+        }</span>
+        <span class="cov8" title="1">return true</span>
+}
+
+func (l *LList) AddBefore(ptr *LLNode, data string) bool <span class="cov8" title="1">{
+        if ptr == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if l.head == ptr </span><span class="cov8" title="1">{
+                return l.AddHead(data)
+        }</span>
+
+        <span class="cov0" title="0">newNode := NewLLNode(data, ptr.previous, ptr)
+        if ptr.previous != nil </span><span class="cov0" title="0">{
+                ptr.previous.next = newNode
+        }</span>
+        <span class="cov0" title="0">ptr.previous = newNode
+        return true</span>
+}
+
+func (l *LList) DeleteTail() bool <span class="cov8" title="1">{
+        if l.tail == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if l.tail.previous == nil </span><span class="cov8" title="1">{
+                l.head = nil
+                l.tail = nil
+                return true
+        }</span>
+
+        <span class="cov8" title="1">newTail := l.tail.previous
+        newTail.next = nil
+        l.tail = newTail
+        return true</span>
+}
+
+func (l *LList) DeleteHead() bool <span class="cov8" title="1">{
+        if l.head == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">newHead := l.head.next
+        if newHead != nil </span><span class="cov8" title="1">{
+                newHead.previous = nil
+        }</span>
+        <span class="cov8" title="1">l.head = newHead
+
+        if l.head == nil </span><span class="cov8" title="1">{
+                l.tail = nil
+        }</span>
+        <span class="cov8" title="1">return true</span>
+}
+
+func (l *LList) DeleteAfter(ptr *LLNode) bool <span class="cov8" title="1">{
+        if ptr == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if ptr.next == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if ptr.next == l.tail </span><span class="cov8" title="1">{
+                return l.DeleteTail()
+        }</span>
+
+        <span class="cov8" title="1">toDelete := ptr.next
+        newNext := toDelete.next
+
+        ptr.next = newNext
+        if newNext != nil </span><span class="cov8" title="1">{
+                newNext.previous = ptr
+        }</span>
+        <span class="cov8" title="1">return true</span>
+}
+
+func (l *LList) DeleteBefore(ptr *LLNode) bool <span class="cov8" title="1">{
+        if ptr == nil || ptr.previous == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if l.head == ptr </span><span class="cov0" title="0">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if ptr.previous == l.head </span><span class="cov0" title="0">{
+                return l.DeleteHead()
+        }</span>
+
+        <span class="cov8" title="1">toDelete := ptr.previous
+        newPrevious := toDelete.previous
+
+        ptr.previous = newPrevious
+        if newPrevious != nil </span><span class="cov8" title="1">{
+                newPrevious.next = ptr
+        }</span>
+        <span class="cov8" title="1">return true</span>
+}
+
+func (l *LList) DeleteData(data string) bool <span class="cov8" title="1">{
+        current := l.head
+
+        for current != nil </span><span class="cov8" title="1">{
+                if current.data == data </span><span class="cov8" title="1">{
+                        switch current </span>{
+                        case l.head:<span class="cov0" title="0">
+                                return l.DeleteHead()</span>
+                        case l.tail:<span class="cov0" title="0">
+                                return l.DeleteTail()</span>
+                        default:<span class="cov8" title="1">
+                                current.previous.next = current.next
+                                current.next.previous = current.previous
+                                return true</span>
+                        }
+                }
+                <span class="cov8" title="1">current = current.next</span>
+        }
+
+        <span class="cov8" title="1">return false</span>
+}
+
+func (l *LList) Size() int <span class="cov8" title="1">{
+        count := 0
+        current := l.head
+        for current != nil </span><span class="cov8" title="1">{
+                count++
+                current = current.next
+        }</span>
+        <span class="cov8" title="1">return count</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package main
+
+type QNode struct {
+        data     string
+        previous *QNode
+        next     *QNode
+}
+
+func NewQNode(val string, prev, nxt *QNode) *QNode <span class="cov8" title="1">{
+        return &amp;QNode{
+                data:     val,
+                previous: prev,
+                next:     nxt,
+        }
+}</span>
+
+func (n *QNode) GetData() string <span class="cov8" title="1">{
+        return n.data
+}</span>
+
+func (n *QNode) GetPrevious() *QNode <span class="cov8" title="1">{
+        return n.previous
+}</span>
+
+func (n *QNode) GetNext() *QNode <span class="cov8" title="1">{
+        return n.next
+}</span>
+
+func (n *QNode) SetData(newData string) <span class="cov8" title="1">{
+        n.data = newData
+}</span>
+
+func (n *QNode) SetPrevious(newPrevious *QNode) <span class="cov8" title="1">{
+        n.previous = newPrevious
+}</span>
+
+func (n *QNode) SetNext(newNext *QNode) <span class="cov8" title="1">{
+        n.next = newNext
+}</span>
+
+type Queue struct {
+        tail *QNode
+        head *QNode
+}
+
+func NewQueue() *Queue <span class="cov8" title="1">{
+        return &amp;Queue{
+                tail: nil,
+                head: nil,
+        }
+}</span>
+
+func (q *Queue) Copy() *Queue <span class="cov8" title="1">{
+        if q.head == nil </span><span class="cov0" title="0">{
+                return NewQueue()
+        }</span>
+
+        <span class="cov8" title="1">newQueue := NewQueue()
+
+        current := q.head
+        for current != nil </span><span class="cov8" title="1">{
+                newQueue.Push(current.data)
+                current = current.next
+        }</span>
+
+        <span class="cov8" title="1">return newQueue</span>
+}
+
+func (q *Queue) GetTail() *QNode <span class="cov0" title="0">{
+        return q.tail
+}</span>
+
+func (q *Queue) GetHead() *QNode <span class="cov0" title="0">{
+        return q.head
+}</span>
+
+func (q *Queue) SetTail(newTail *QNode) <span class="cov0" title="0">{
+        q.tail = newTail
+}</span>
+
+func (q *Queue) SetHead(newHead *QNode) <span class="cov0" title="0">{
+        q.head = newHead
+}</span>
+
+func (q *Queue) Create(data string) bool <span class="cov8" title="1">{
+        node := NewQNode(data, nil, nil)
+        q.head = node
+        q.tail = node
+        return true
+}</span>
+
+func (q *Queue) Push(data string) bool <span class="cov8" title="1">{
+        newNode := NewQNode(data, q.tail, nil)
+        if q.tail != nil </span><span class="cov8" title="1">{
+                q.tail.next = newNode
+        }</span>
+        <span class="cov8" title="1">q.tail = newNode
+
+        if q.head == nil </span><span class="cov8" title="1">{
+                q.head = newNode
+        }</span>
+        <span class="cov8" title="1">return true</span>
+}
+
+func (q *Queue) Pop() (string, bool) <span class="cov8" title="1">{
+        if q.head == nil </span><span class="cov8" title="1">{
+                return "", false
+        }</span>
+
+        <span class="cov8" title="1">data := q.head.data
+        newHead := q.head.next
+        if newHead != nil </span><span class="cov8" title="1">{
+                newHead.previous = nil
+        }</span>
+        <span class="cov8" title="1">q.head = newHead
+
+        if q.head == nil </span><span class="cov8" title="1">{
+                q.tail = nil
+        }</span>
+
+        <span class="cov8" title="1">return data, true</span>
+}
+
+func (q *Queue) IsEmpty() bool <span class="cov8" title="1">{
+        return q.head == nil
+}</span>
+
+func (q *Queue) Size() int <span class="cov8" title="1">{
+        count := 0
+        current := q.head
+        for current != nil </span><span class="cov8" title="1">{
+                count++
+                current = current.next
+        }</span>
+        <span class="cov8" title="1">return count</span>
+}
+
+func (q *Queue) Peek() (string, bool) <span class="cov8" title="1">{
+        if q.head == nil </span><span class="cov8" title="1">{
+                return "", false
+        }</span>
+        <span class="cov8" title="1">return q.head.data, true</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package main
+
+type SNode struct {
+        data string
+        next *SNode
+}
+
+func NewSNode(val string, next *SNode) *SNode <span class="cov8" title="1">{
+        return &amp;SNode{
+                data: val,
+                next: next,
+        }
+}</span>
+
+func (n *SNode) GetData() string <span class="cov8" title="1">{
+        return n.data
+}</span>
+
+func (n *SNode) GetNext() *SNode <span class="cov8" title="1">{
+        return n.next
+}</span>
+
+func (n *SNode) SetData(newData string) <span class="cov8" title="1">{
+        n.data = newData
+}</span>
+
+func (n *SNode) SetNext(newNext *SNode) <span class="cov8" title="1">{
+        n.next = newNext
+}</span>
+
+type Stack struct {
+        head *SNode
+}
+
+func NewStack() *Stack <span class="cov8" title="1">{
+        return &amp;Stack{
+                head: nil,
+        }
+}</span>
+
+func (s *Stack) Copy() *Stack <span class="cov8" title="1">{
+        if s.head == nil </span><span class="cov0" title="0">{
+                return NewStack()
+        }</span>
+
+        <span class="cov8" title="1">newStack := NewStack()
+
+        var elements []string
+        current := s.head
+        for current != nil </span><span class="cov8" title="1">{
+                elements = append(elements, current.data)
+                current = current.next
+        }</span>
+
+        <span class="cov8" title="1">for i := len(elements) - 1; i &gt;= 0; i-- </span><span class="cov8" title="1">{
+                if i == len(elements)-1 </span><span class="cov8" title="1">{
+                        newStack.Create(elements[i])
+                }</span> else<span class="cov8" title="1"> {
+                        newStack.Push(elements[i])
+                }</span>
+        }
+
+        <span class="cov8" title="1">return newStack</span>
+}
+
+func (s *Stack) GetHead() *SNode <span class="cov8" title="1">{
+        return s.head
+}</span>
+
+func (s *Stack) SetHead(newHead *SNode) <span class="cov0" title="0">{
+        s.head = newHead
+}</span>
+
+func (s *Stack) Create(data string) bool <span class="cov8" title="1">{
+        s.head = NewSNode(data, nil)
+        return true
+}</span>
+
+func (s *Stack) Push(data string) bool <span class="cov8" title="1">{
+        newNode := NewSNode(data, s.head)
+        s.head = newNode
+        return true
+}</span>
+
+func (s *Stack) Pop() (string, bool) <span class="cov8" title="1">{
+        if s.head == nil </span><span class="cov8" title="1">{
+                return "", false
+        }</span>
+
+        <span class="cov8" title="1">data := s.head.data
+        s.head = s.head.next
+        return data, true</span>
+}
+
+func (s *Stack) IsEmpty() bool <span class="cov8" title="1">{
+        return s.head == nil
+}</span>
+
+func (s *Stack) Size() int <span class="cov8" title="1">{
+        count := 0
+        current := s.head
+        for current != nil </span><span class="cov8" title="1">{
+                count++
+                current = current.next
+        }</span>
+        <span class="cov8" title="1">return count</span>
+}
+
+func (s *Stack) Peek() (string, bool) <span class="cov8" title="1">{
+        if s.head == nil </span><span class="cov8" title="1">{
+                return "", false
+        }</span>
+        <span class="cov8" title="1">return s.head.data, true</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package main
+
+type Color int
+
+const (
+        RED Color = iota
+        BLACK
+)
+
+type RBNode struct {
+        data   int
+        color  Color
+        parent *RBNode
+        left   *RBNode
+        right  *RBNode
+}
+
+func NewRBNode(value int, nodeColor Color, parentNode, leftNode, rightNode *RBNode) *RBNode <span class="cov8" title="1">{
+        return &amp;RBNode{
+                data:   value,
+                color:  nodeColor,
+                parent: parentNode,
+                left:   leftNode,
+                right:  rightNode,
+        }
+}</span>
+
+func (n *RBNode) GetData() int <span class="cov8" title="1">{
+        return n.data
+}</span>
+
+func (n *RBNode) GetColor() Color <span class="cov8" title="1">{
+        return n.color
+}</span>
+
+func (n *RBNode) GetParent() *RBNode <span class="cov8" title="1">{
+        return n.parent
+}</span>
+
+func (n *RBNode) GetLeft() *RBNode <span class="cov8" title="1">{
+        return n.left
+}</span>
+
+func (n *RBNode) GetRight() *RBNode <span class="cov8" title="1">{
+        return n.right
+}</span>
+
+func (n *RBNode) SetData(newData int) <span class="cov8" title="1">{
+        n.data = newData
+}</span>
+
+func (n *RBNode) SetColor(newColor Color) <span class="cov8" title="1">{
+        n.color = newColor
+}</span>
+
+func (n *RBNode) SetParent(newParent *RBNode) <span class="cov8" title="1">{
+        n.parent = newParent
+}</span>
+
+func (n *RBNode) SetLeft(newLeft *RBNode) <span class="cov8" title="1">{
+        n.left = newLeft
+}</span>
+
+func (n *RBNode) SetRight(newRight *RBNode) <span class="cov8" title="1">{
+        n.right = newRight
+}</span>
+
+type RBTree struct {
+        root *RBNode
+        size int // Добавляем поле для хранения размера
+}
+
+func NewRBTree() *RBTree <span class="cov8" title="1">{
+        return &amp;RBTree{
+                root: nil,
+                size: 0,
+        }
+}</span>
+
+func (t *RBTree) GetRoot() *RBNode <span class="cov8" title="1">{
+        return t.root
+}</span>
+
+func (t *RBTree) SetRoot(newRoot *RBNode) <span class="cov8" title="1">{
+        t.root = newRoot
+}</span>
+
+func (t *RBTree) Size() int <span class="cov8" title="1">{
+        return t.size
+}</span>
+
+func (t *RBTree) leftRotate(x *RBNode) bool <span class="cov8" title="1">{
+        if x == nil || x.right == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">y := x.right
+        x.right = y.left
+        if y.left != nil </span><span class="cov8" title="1">{
+                y.left.parent = x
+        }</span>
+        <span class="cov8" title="1">y.parent = x.parent
+        if x.parent == nil </span><span class="cov8" title="1">{
+                t.root = y
+        }</span> else<span class="cov8" title="1"> {
+                if x == x.parent.left </span><span class="cov8" title="1">{
+                        x.parent.left = y
+                }</span> else<span class="cov8" title="1"> {
+                        x.parent.right = y
+                }</span>
+        }
+        <span class="cov8" title="1">y.left = x
+        x.parent = y
+        return true</span>
+}
+
+func (t *RBTree) rightRotate(x *RBNode) bool <span class="cov8" title="1">{
+        if x == nil || x.left == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">y := x.left
+        x.left = y.right
+        if y.right != nil </span><span class="cov8" title="1">{
+                y.right.parent = x
+        }</span>
+        <span class="cov8" title="1">y.parent = x.parent
+        if x.parent == nil </span><span class="cov8" title="1">{
+                t.root = y
+        }</span> else<span class="cov8" title="1"> {
+                if x == x.parent.left </span><span class="cov8" title="1">{
+                        x.parent.left = y
+                }</span> else<span class="cov8" title="1"> {
+                        x.parent.right = y
+                }</span>
+        }
+        <span class="cov8" title="1">y.right = x
+        x.parent = y
+        return true</span>
+}
+
+func (t *RBTree) fixAdd(z *RBNode) <span class="cov8" title="1">{
+        for z.parent != nil &amp;&amp; z.parent.color == RED </span><span class="cov8" title="1">{
+                if z.parent.parent == nil </span><span class="cov0" title="0">{
+                        break</span>
+                }
+
+                <span class="cov8" title="1">if z.parent == z.parent.parent.left </span><span class="cov8" title="1">{
+                        y := z.parent.parent.right
+
+                        if y != nil &amp;&amp; y.color == RED </span><span class="cov8" title="1">{
+                                z.parent.color = BLACK
+                                y.color = BLACK
+                                z.parent.parent.color = RED
+                                z = z.parent.parent
+                        }</span> else<span class="cov8" title="1"> {
+                                if z == z.parent.right </span><span class="cov8" title="1">{
+                                        z = z.parent
+                                        t.leftRotate(z)
+                                }</span>
+                                <span class="cov8" title="1">z.parent.color = BLACK
+                                z.parent.parent.color = RED
+                                t.rightRotate(z.parent.parent)</span>
+                        }
+                } else<span class="cov8" title="1"> {
+                        y := z.parent.parent.left
+
+                        if y != nil &amp;&amp; y.color == RED </span><span class="cov8" title="1">{
+                                z.parent.color = BLACK
+                                y.color = BLACK
+                                z.parent.parent.color = RED
+                                z = z.parent.parent
+                        }</span> else<span class="cov8" title="1"> {
+                                if z == z.parent.left </span><span class="cov8" title="1">{
+                                        z = z.parent
+                                        t.rightRotate(z)
+                                }</span>
+                                <span class="cov8" title="1">z.parent.color = BLACK
+                                z.parent.parent.color = RED
+                                t.leftRotate(z.parent.parent)</span>
+                        }
+                }
+
+                <span class="cov8" title="1">if z == t.root </span><span class="cov8" title="1">{
+                        break</span>
+                }
+        }
+        <span class="cov8" title="1">t.root.color = BLACK</span>
+}
+
+func (t *RBTree) Add(value int) bool <span class="cov8" title="1">{
+        newNode := NewRBNode(value, RED, nil, nil, nil)
+        if t.root == nil </span><span class="cov8" title="1">{
+                newNode.color = BLACK
+                t.root = newNode
+                t.size = 1
+                return true
+        }</span>
+
+        <span class="cov8" title="1">address := t.root
+        for </span><span class="cov8" title="1">{
+                if value &lt; address.data </span><span class="cov8" title="1">{
+                        if address.left == nil </span><span class="cov8" title="1">{
+                                newNode.parent = address
+                                address.left = newNode
+                                t.fixAdd(newNode)
+                                t.size++
+                                return true
+                        }</span> else<span class="cov8" title="1"> {
+                                address = address.left
+                        }</span>
+                } else<span class="cov8" title="1"> if value &gt; address.data </span><span class="cov8" title="1">{
+                        if address.right == nil </span><span class="cov8" title="1">{
+                                newNode.parent = address
+                                address.right = newNode
+                                t.fixAdd(newNode)
+                                t.size++
+                                return true
+                        }</span> else<span class="cov8" title="1"> {
+                                address = address.right
+                        }</span>
+                } else<span class="cov8" title="1"> {
+                        // Значение уже существует, не добавляем
+                        return false
+                }</span>
+        }
+}
+
+func (t *RBTree) Find(value int) (*RBNode, bool) <span class="cov8" title="1">{
+        if t.root == nil </span><span class="cov8" title="1">{
+                return nil, false
+        }</span>
+
+        <span class="cov8" title="1">address := t.root
+        for address != nil </span><span class="cov8" title="1">{
+                if value == address.data </span><span class="cov8" title="1">{
+                        return address, true
+                }</span> else<span class="cov8" title="1"> if value &lt; address.data </span><span class="cov8" title="1">{
+                        address = address.left
+                }</span> else<span class="cov8" title="1"> {
+                        address = address.right
+                }</span>
+        }
+
+        <span class="cov8" title="1">return nil, false</span>
+}
+
+func (t *RBTree) treeMinimum(node *RBNode) *RBNode <span class="cov8" title="1">{
+        if node == nil </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+        <span class="cov8" title="1">address := node
+        for address.left != nil </span><span class="cov8" title="1">{
+                address = address.left
+        }</span>
+        <span class="cov8" title="1">return address</span>
+}
+
+func (t *RBTree) deleteFix(x *RBNode) <span class="cov8" title="1">{
+        for x != t.root &amp;&amp; x != nil &amp;&amp; x.color == BLACK </span><span class="cov8" title="1">{
+                if x == x.parent.left </span><span class="cov8" title="1">{
+                        w := x.parent.right
+                        if w == nil </span><span class="cov8" title="1">{
+                                break</span>
+                        }
+
+                        <span class="cov8" title="1">if w.color == RED </span><span class="cov8" title="1">{
+                                w.color = BLACK
+                                x.parent.color = RED
+                                t.leftRotate(x.parent)
+                                w = x.parent.right
+                                if w == nil </span><span class="cov8" title="1">{
+                                        break</span>
+                                }
+                        }
+
+                        <span class="cov8" title="1">leftBlack := (w.left == nil) || (w.left.color == BLACK)
+                        rightBlack := (w.right == nil) || (w.right.color == BLACK)
+
+                        if leftBlack &amp;&amp; rightBlack </span><span class="cov8" title="1">{
+                                w.color = RED
+                                x = x.parent
+                        }</span> else<span class="cov8" title="1"> {
+                                if rightBlack </span><span class="cov8" title="1">{
+                                        if w.left != nil </span><span class="cov8" title="1">{
+                                                w.left.color = BLACK
+                                        }</span>
+                                        <span class="cov8" title="1">w.color = RED
+                                        t.rightRotate(w)
+                                        w = x.parent.right
+                                        if w == nil </span><span class="cov0" title="0">{
+                                                break</span>
+                                        }
+                                }
+                                <span class="cov8" title="1">w.color = x.parent.color
+                                x.parent.color = BLACK
+                                if w.right != nil </span><span class="cov8" title="1">{
+                                        w.right.color = BLACK
+                                }</span>
+                                <span class="cov8" title="1">t.leftRotate(x.parent)
+                                x = t.root</span>
+                        }
+                } else<span class="cov8" title="1"> {
+                        // симметричный код для правого случая
+                        w := x.parent.left
+                        if w == nil </span><span class="cov8" title="1">{
+                                break</span>
+                        }
+
+                        <span class="cov8" title="1">if w.color == RED </span><span class="cov8" title="1">{
+                                w.color = BLACK
+                                x.parent.color = RED
+                                t.rightRotate(x.parent)
+                                w = x.parent.left
+                                if w == nil </span><span class="cov8" title="1">{
+                                        break</span>
+                                }
+                        }
+
+                        <span class="cov8" title="1">leftBlack := (w.left == nil) || (w.left.color == BLACK)
+                        rightBlack := (w.right == nil) || (w.right.color == BLACK)
+
+                        if leftBlack &amp;&amp; rightBlack </span><span class="cov8" title="1">{
+                                w.color = RED
+                                x = x.parent
+                        }</span> else<span class="cov8" title="1"> {
+                                if leftBlack </span><span class="cov8" title="1">{
+                                        if w.right != nil </span><span class="cov8" title="1">{
+                                                w.right.color = BLACK
+                                        }</span>
+                                        <span class="cov8" title="1">w.color = RED
+                                        t.leftRotate(w)
+                                        w = x.parent.left
+                                        if w == nil </span><span class="cov0" title="0">{
+                                                break</span>
+                                        }
+                                }
+                                <span class="cov8" title="1">w.color = x.parent.color
+                                x.parent.color = BLACK
+                                if w.left != nil </span><span class="cov8" title="1">{
+                                        w.left.color = BLACK
+                                }</span>
+                                <span class="cov8" title="1">t.rightRotate(x.parent)
+                                x = t.root</span>
+                        }
+                }
+        }
+        <span class="cov8" title="1">if x != nil </span><span class="cov8" title="1">{
+                x.color = BLACK
+        }</span>
+}
+
+func (t *RBTree) transplant(u, v *RBNode) <span class="cov8" title="1">{
+        if u.parent == nil </span><span class="cov8" title="1">{
+                t.root = v
+        }</span> else<span class="cov8" title="1"> if u == u.parent.left </span><span class="cov8" title="1">{
+                u.parent.left = v
+        }</span> else<span class="cov8" title="1"> {
+                u.parent.right = v
+        }</span>
+
+        <span class="cov8" title="1">if v != nil </span><span class="cov8" title="1">{
+                v.parent = u.parent
+        }</span>
+}
+
+func (t *RBTree) Remove(value int) bool <span class="cov8" title="1">{
+        z, found := t.Find(value)
+        if !found </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">y := z
+        yOriginalColor := y.color
+        var x *RBNode
+
+        if z.left == nil </span><span class="cov8" title="1">{
+                x = z.right
+                t.transplant(z, z.right)
+        }</span> else<span class="cov8" title="1"> if z.right == nil </span><span class="cov8" title="1">{
+                x = z.left
+                t.transplant(z, z.left)
+        }</span> else<span class="cov8" title="1"> {
+                y = t.treeMinimum(z.right)
+                yOriginalColor = y.color
+                x = y.right
+
+                if y.parent != z </span><span class="cov8" title="1">{
+                        t.transplant(y, y.right)
+                        y.right = z.right
+                        if y.right != nil </span><span class="cov8" title="1">{
+                                y.right.parent = y
+                        }</span>
+                }
+
+                <span class="cov8" title="1">t.transplant(z, y)
+                y.left = z.left
+                if y.left != nil </span><span class="cov8" title="1">{
+                        y.left.parent = y
+                }</span>
+                <span class="cov8" title="1">y.color = z.color</span>
+        }
+
+        <span class="cov8" title="1">if yOriginalColor == BLACK </span><span class="cov8" title="1">{
+                t.deleteFix(x)
+        }</span>
+
+        <span class="cov8" title="1">t.size--
+        return true</span>
+}
+
+func (t *RBTree) GetHeight() int <span class="cov8" title="1">{
+        return t.getHeight(t.root)
+}</span>
+
+func (t *RBTree) getHeight(node *RBNode) int <span class="cov8" title="1">{
+        if node == nil </span><span class="cov8" title="1">{
+                return 0
+        }</span>
+        <span class="cov8" title="1">leftHeight := t.getHeight(node.left)
+        rightHeight := t.getHeight(node.right)
+        if leftHeight &gt; rightHeight </span><span class="cov0" title="0">{
+                return leftHeight + 1
+        }</span>
+        <span class="cov8" title="1">return rightHeight + 1</span>
+}
+
+func (t *RBTree) InOrder() []int <span class="cov8" title="1">{
+        result := make([]int, 0)
+        t.inOrder(t.root, &amp;result)
+        return result
+}</span>
+
+func (t *RBTree) inOrder(node *RBNode, result *[]int) <span class="cov8" title="1">{
+        if node == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">t.inOrder(node.left, result)
+        *result = append(*result, node.data)
+        t.inOrder(node.right, result)</span>
+}
+
+func (t *RBTree) PreOrder() []int <span class="cov8" title="1">{
+        result := make([]int, 0)
+        t.preOrder(t.root, &amp;result)
+        return result
+}</span>
+
+func (t *RBTree) preOrder(node *RBNode, result *[]int) <span class="cov8" title="1">{
+        if node == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">*result = append(*result, node.data)
+        t.preOrder(node.left, result)
+        t.preOrder(node.right, result)</span>
+}
+
+func (t *RBTree) PostOrder() []int <span class="cov8" title="1">{
+        result := make([]int, 0)
+        t.postOrder(t.root, &amp;result)
+        return result
+}</span>
+
+func (t *RBTree) postOrder(node *RBNode, result *[]int) <span class="cov8" title="1">{
+        if node == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">t.postOrder(node.left, result)
+        t.postOrder(node.right, result)
+        *result = append(*result, node.data)</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package main
+
+type Chain struct {
+        key  string
+        data string
+        next *Chain
+}
+
+func NewChain(k, d string) *Chain <span class="cov8" title="1">{
+        return &amp;Chain{
+                key:  k,
+                data: d,
+                next: nil,
+        }
+}</span>
+
+func (c *Chain) GetKey() string <span class="cov8" title="1">{
+        return c.key
+}</span>
+
+func (c *Chain) GetData() string <span class="cov8" title="1">{
+        return c.data
+}</span>
+
+func (c *Chain) GetNext() *Chain <span class="cov8" title="1">{
+        return c.next
+}</span>
+
+func (c *Chain) SetKey(k string) <span class="cov8" title="1">{
+        c.key = k
+}</span>
+
+func (c *Chain) SetData(d string) <span class="cov8" title="1">{
+        c.data = d
+}</span>
+
+func (c *Chain) SetNext(n *Chain) <span class="cov8" title="1">{
+        c.next = n
+}</span>
+
+type HashTableChain struct {
+        table []*Chain
+        size  int
+}
+
+func NewHashTableChain(sz int) *HashTableChain <span class="cov8" title="1">{
+        table := make([]*Chain, sz)
+        return &amp;HashTableChain{
+                table: table,
+                size:  sz,
+        }
+}</span>
+
+func (h *HashTableChain) Copy() *HashTableChain <span class="cov8" title="1">{
+        newTable := NewHashTableChain(h.size)
+
+        for i := 0; i &lt; h.size; i++ </span><span class="cov8" title="1">{
+                current := h.table[i]
+                if current != nil </span><span class="cov8" title="1">{
+                        newTable.table[i] = NewChain(current.key, current.data)
+                        currentDest := newTable.table[i]
+                        current = current.next
+
+                        for current != nil </span><span class="cov0" title="0">{
+                                currentDest.next = NewChain(current.key, current.data)
+                                currentDest = currentDest.next
+                                current = current.next
+                        }</span>
+                }
+        }
+
+        <span class="cov8" title="1">return newTable</span>
+}
+
+func (h *HashTableChain) GetSize() int <span class="cov8" title="1">{
+        return h.size
+}</span>
+
+func (h *HashTableChain) GetTable() []*Chain <span class="cov0" title="0">{
+        return h.table
+}</span>
+
+func (h *HashTableChain) genHash(key string) int <span class="cov8" title="1">{
+        result := 1245
+        for i := 0; i &lt; len(key); i++ </span><span class="cov8" title="1">{
+                result += i * int(key[i]) % h.size
+        }</span>
+        <span class="cov8" title="1">return result % h.size</span>
+}
+
+func (h *HashTableChain) Insert(key, value string) bool <span class="cov8" title="1">{
+        hash := h.genHash(key)
+
+        if h.table[hash] == nil </span><span class="cov8" title="1">{
+                h.table[hash] = NewChain(key, value)
+                return true
+        }</span> else<span class="cov8" title="1"> {
+                address := h.table[hash]
+                for address.next != nil &amp;&amp; address.key != key </span><span class="cov8" title="1">{
+                        address = address.next
+                }</span>
+                <span class="cov8" title="1">if address.key == key </span><span class="cov8" title="1">{
+                        address.data = value
+                        return true
+                }</span> else<span class="cov8" title="1"> {
+                        address.next = NewChain(key, value)
+                        return true
+                }</span>
+        }
+}
+
+func (h *HashTableChain) Remove(key string) bool <span class="cov8" title="1">{
+        hash := h.genHash(key)
+        address := h.table[hash]
+
+        if address == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">if address.key == key </span><span class="cov8" title="1">{
+                h.table[hash] = address.next
+                return true
+        }</span>
+
+        <span class="cov8" title="1">for address.next != nil &amp;&amp; address.next.key != key </span><span class="cov8" title="1">{
+                address = address.next
+        }</span>
+
+        <span class="cov8" title="1">if address.next == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov0" title="0">address.next = address.next.next
+        return true</span>
+}
+
+func (h *HashTableChain) Find(key string) (string, bool) <span class="cov8" title="1">{
+        hash := h.genHash(key)
+        address := h.table[hash]
+
+        if address == nil </span><span class="cov8" title="1">{
+                return "", false
+        }</span>
+
+        <span class="cov8" title="1">for address != nil </span><span class="cov8" title="1">{
+                if address.key == key </span><span class="cov8" title="1">{
+                        return address.data, true
+                }</span>
+                <span class="cov8" title="1">address = address.next</span>
+        }
+
+        <span class="cov8" title="1">return "", false</span>
+}
+
+func (h *HashTableChain) GetStats() (int, int, []int) <span class="cov8" title="1">{
+        chainLengths := make([]int, h.size)
+        totalElements := 0
+        maxChainLength := 0
+
+        for i := 0; i &lt; h.size; i++ </span><span class="cov8" title="1">{
+                length := 0
+                current := h.table[i]
+                for current != nil </span><span class="cov8" title="1">{
+                        length++
+                        current = current.next
+                }</span>
+                <span class="cov8" title="1">chainLengths[i] = length
+                totalElements += length
+                if length &gt; maxChainLength </span><span class="cov8" title="1">{
+                        maxChainLength = length
+                }</span>
+        }
+
+        <span class="cov8" title="1">return h.size, totalElements, chainLengths</span>
+}
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package main
+
+type HashTableFree struct {
+        table []struct {
+                first  string
+                second string
+        }
+        size int
+}
+
+func NewHashTableFree(sz int) *HashTableFree <span class="cov8" title="1">{
+        table := make([]struct {
+                first  string
+                second string
+        }, sz)
+
+        for i := 0; i &lt; sz; i++ </span><span class="cov8" title="1">{
+                table[i].first = "_empty_"
+        }</span>
+
+        <span class="cov8" title="1">return &amp;HashTableFree{
+                table: table,
+                size:  sz,
+        }</span>
+}
+
+func (h *HashTableFree) Copy() *HashTableFree <span class="cov8" title="1">{
+        newTable := NewHashTableFree(h.size)
+        copy(newTable.table, h.table)
+        return newTable
+}</span>
+
+func (h *HashTableFree) GetSize() int <span class="cov8" title="1">{
+        return h.size
+}</span>
+
+func (h *HashTableFree) GetTable() []struct {
+        first  string
+        second string
+} <span class="cov0" title="0">{
+        return h.table
+}</span>
+
+func (h *HashTableFree) genHash(key string) int <span class="cov8" title="1">{
+        result := 1245
+        for i := 0; i &lt; len(key); i++ </span><span class="cov8" title="1">{
+                result += i * int(key[i]) % h.size
+        }</span>
+        <span class="cov8" title="1">return result % h.size</span>
+}
+
+func (h *HashTableFree) Insert(key, value string) bool <span class="cov8" title="1">{
+        hash := h.genHash(key)
+
+        if h.table[hash].first == key </span><span class="cov8" title="1">{
+                h.table[hash] = struct {
+                        first  string
+                        second string
+                }{key, value}
+                return true
+        }</span>
+
+        <span class="cov8" title="1">if h.table[hash].first == "_empty_" </span><span class="cov8" title="1">{
+                h.table[hash] = struct {
+                        first  string
+                        second string
+                }{key, value}
+                return true
+        }</span> else<span class="cov8" title="1"> {
+                i := 1
+                for </span><span class="cov8" title="1">{
+                        index := (hash + i) % h.size
+
+                        if h.table[index].first == key </span><span class="cov0" title="0">{
+                                h.table[index] = struct {
+                                        first  string
+                                        second string
+                                }{key, value}
+                                return true
+                        }</span>
+
+                        <span class="cov8" title="1">if h.table[index].first == "_empty_" </span><span class="cov8" title="1">{
+                                h.table[index] = struct {
+                                        first  string
+                                        second string
+                                }{key, value}
+                                return true
+                        }</span>
+
+                        <span class="cov8" title="1">i++
+                        if i &gt; h.size*2 </span><span class="cov8" title="1">{
+                                return false
+                        }</span>
+                }
+        }
+}
+
+func (h *HashTableFree) Remove(key string) bool <span class="cov8" title="1">{
+        hash := h.genHash(key)
+
+        if h.table[hash].first == key </span><span class="cov8" title="1">{
+                h.table[hash].first = "_empty_"
+                return true
+        }</span> else<span class="cov8" title="1"> {
+                i := 1
+                for </span><span class="cov8" title="1">{
+                        index := (hash + i) % h.size
+
+                        if h.table[index].first == key </span><span class="cov8" title="1">{
+                                h.table[index].first = "_empty_"
+                                return true
+                        }</span>
+
+                        <span class="cov8" title="1">i++
+                        if i &gt; h.size*2 </span><span class="cov8" title="1">{
+                                return false
+                        }</span>
+                }
+        }
+}
+
+func (h *HashTableFree) Find(key string) (string, bool) <span class="cov8" title="1">{
+        hash := h.genHash(key)
+
+        if h.table[hash].first == key </span><span class="cov8" title="1">{
+                return h.table[hash].second, true
+        }</span> else<span class="cov8" title="1"> {
+                i := 1
+                for </span><span class="cov8" title="1">{
+                        index := (hash + i) % h.size
+
+                        if h.table[index].first == key </span><span class="cov8" title="1">{
+                                return h.table[index].second, true
+                        }</span>
+
+                        <span class="cov8" title="1">i++
+                        if i &gt; h.size*2 </span><span class="cov8" title="1">{
+                                return "", false
+                        }</span>
+                }
+        }
+}
+
+func (h *HashTableFree) GetStats() (int, int) <span class="cov8" title="1">{
+        occupied := 0
+        for i := 0; i &lt; h.size; i++ </span><span class="cov8" title="1">{
+                if h.table[i].first != "_empty_" </span><span class="cov8" title="1">{
+                        occupied++
+                }</span>
+        }
+        <span class="cov8" title="1">return h.size, occupied</span>
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package main
+
+import (
+        "bufio"
+        "encoding/binary"
+        "fmt"
+        "os"
+        "strconv"
+        "strings"
+)
+
+type SerializationMode int
+
+const (
+        TEXT SerializationMode = iota
+        BINARY
+)
+
+type Database struct {
+        arrays     map[string]*Array
+        flists     map[string]*FList
+        llists     map[string]*LList
+        queues     map[string]*Queue
+        stacks     map[string]*Stack
+        trees      map[string]*RBTree
+        hashChains map[string]*HashTableChain
+        hashFrees  map[string]*HashTableFree
+
+        filename string
+        mode     SerializationMode
+}
+
+func NewDatabase(file string, serializationMode SerializationMode) *Database <span class="cov0" title="0">{
+        return &amp;Database{
+                arrays:     make(map[string]*Array),
+                flists:     make(map[string]*FList),
+                llists:     make(map[string]*LList),
+                queues:     make(map[string]*Queue),
+                stacks:     make(map[string]*Stack),
+                trees:      make(map[string]*RBTree),
+                hashChains: make(map[string]*HashTableChain),
+                hashFrees:  make(map[string]*HashTableFree),
+                filename:   file,
+                mode:       serializationMode,
+        }
+}</span>
+
+func (db *Database) SaveToFile() <span class="cov0" title="0">{
+        if db.mode == TEXT </span><span class="cov0" title="0">{
+                db.saveToTextFile()
+        }</span> else<span class="cov0" title="0"> {
+                db.saveToBinaryFile()
+        }</span>
+}
+
+func (db *Database) LoadFromFile() <span class="cov0" title="0">{
+        if db.mode == TEXT </span><span class="cov0" title="0">{
+                db.loadFromTextFile()
+        }</span> else<span class="cov0" title="0"> {
+                db.loadFromBinaryFile()
+        }</span>
+}
+
+func (db *Database) saveToTextFile() <span class="cov0" title="0">{
+        file, err := os.Create(db.filename)
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка, невозможно открыть файл %s\n", db.filename)
+                return
+        }</span>
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err := file.Close(); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка закрытия файла: %v\n", err)
+                }</span>
+        }()
+
+        <span class="cov0" title="0">writer := bufio.NewWriter(file)
+
+        // Сохраняем массивы
+        if _, err := fmt.Fprintf(writer, "ARRAYS %d\n", len(db.arrays)); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+        <span class="cov0" title="0">for name, array := range db.arrays </span><span class="cov0" title="0">{
+                if _, err := fmt.Fprintf(writer, "ARRAY %s\n", name); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">size := array.GetSize()
+                if _, err := fmt.Fprintf(writer, "%d\n", size); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">for i := 0; i &lt; size; i++ </span><span class="cov0" title="0">{
+                        value, ok := array.Get(i)
+                        if !ok </span><span class="cov0" title="0">{
+                                continue</span>
+                        }
+                        <span class="cov0" title="0">if _, err := fmt.Fprintf(writer, "%s\n", value); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                }
+        }
+
+        // Сохраняем односвязные списки
+        <span class="cov0" title="0">if _, err := fmt.Fprintf(writer, "FLISTS %d\n", len(db.flists)); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+        <span class="cov0" title="0">for name, flist := range db.flists </span><span class="cov0" title="0">{
+                if _, err := fmt.Fprintf(writer, "FLIST %s\n", name); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">count := flist.Size()
+                if _, err := fmt.Fprintf(writer, "%d\n", count); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">current := flist.GetHead()
+                for current != nil </span><span class="cov0" title="0">{
+                        if _, err := fmt.Fprintf(writer, "%s\n", current.GetData()); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">current = current.GetNext()</span>
+                }
+        }
+
+        // Сохраняем двусвязные списки
+        <span class="cov0" title="0">if _, err := fmt.Fprintf(writer, "LLISTS %d\n", len(db.llists)); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+        <span class="cov0" title="0">for name, llist := range db.llists </span><span class="cov0" title="0">{
+                if _, err := fmt.Fprintf(writer, "LLIST %s\n", name); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">count := llist.Size()
+                if _, err := fmt.Fprintf(writer, "%d\n", count); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">current := llist.GetHead()
+                for current != nil </span><span class="cov0" title="0">{
+                        if _, err := fmt.Fprintf(writer, "%s\n", current.GetData()); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">current = current.GetNext()</span>
+                }
+        }
+
+        // Сохраняем стеки
+        <span class="cov0" title="0">if _, err := fmt.Fprintf(writer, "STACKS %d\n", len(db.stacks)); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+        <span class="cov0" title="0">for name, stack := range db.stacks </span><span class="cov0" title="0">{
+                if _, err := fmt.Fprintf(writer, "STACK %s\n", name); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">count := stack.Size()
+                if _, err := fmt.Fprintf(writer, "%d\n", count); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Сохраняем элементы стека в обратном порядке
+                <span class="cov0" title="0">var temp []string
+                current := stack.GetHead()
+                for current != nil </span><span class="cov0" title="0">{
+                        temp = append(temp, current.GetData())
+                        current = current.GetNext()
+                }</span>
+
+                <span class="cov0" title="0">for i := len(temp) - 1; i &gt;= 0; i-- </span><span class="cov0" title="0">{
+                        if _, err := fmt.Fprintf(writer, "%s\n", temp[i]); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                }
+        }
+
+        // Сохраняем очереди
+        <span class="cov0" title="0">if _, err := fmt.Fprintf(writer, "QUEUES %d\n", len(db.queues)); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+        <span class="cov0" title="0">for name, queue := range db.queues </span><span class="cov0" title="0">{
+                if _, err := fmt.Fprintf(writer, "QUEUE %s\n", name); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">count := queue.Size()
+                if _, err := fmt.Fprintf(writer, "%d\n", count); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">current := queue.GetHead()
+                for current != nil </span><span class="cov0" title="0">{
+                        if _, err := fmt.Fprintf(writer, "%s\n", current.GetData()); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">current = current.GetNext()</span>
+                }
+        }
+
+        // Сохраняем деревья
+        <span class="cov0" title="0">if _, err := fmt.Fprintf(writer, "TREES %d\n", len(db.trees)); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+        <span class="cov0" title="0">for name, tree := range db.trees </span><span class="cov0" title="0">{
+                if _, err := fmt.Fprintf(writer, "TREE %s\n", name); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">treeData := db.saveTreeToString(tree.GetRoot())
+                if _, err := fmt.Fprintf(writer, "%d\n", len(treeData)); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">for _, data := range treeData </span><span class="cov0" title="0">{
+                        if _, err := fmt.Fprintf(writer, "%s\n", data); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                }
+        }
+
+        // Сохраняем хэш-таблицы с цепочками
+        <span class="cov0" title="0">if _, err := fmt.Fprintf(writer, "HASHCHAINS %d\n", len(db.hashChains)); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+        <span class="cov0" title="0">for name, hashTable := range db.hashChains </span><span class="cov0" title="0">{
+                if _, err := fmt.Fprintf(writer, "HASHCHAIN %s\n", name); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">tableSize := hashTable.GetSize()
+                if _, err := fmt.Fprintf(writer, "%d\n", tableSize); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Сохраняем все элементы хэш-таблицы
+                <span class="cov0" title="0">var elements []struct {
+                        key   string
+                        value string
+                }
+                table := hashTable.GetTable()
+                for i := 0; i &lt; tableSize; i++ </span><span class="cov0" title="0">{
+                        current := table[i]
+                        for current != nil </span><span class="cov0" title="0">{
+                                elements = append(elements, struct {
+                                        key   string
+                                        value string
+                                }{current.GetKey(), current.GetData()})
+                                current = current.GetNext()
+                        }</span>
+                }
+
+                <span class="cov0" title="0">if _, err := fmt.Fprintf(writer, "%d\n", len(elements)); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">for _, element := range elements </span><span class="cov0" title="0">{
+                        if _, err := fmt.Fprintf(writer, "%s\n", element.key); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">if _, err := fmt.Fprintf(writer, "%s\n", element.value); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                }
+        }
+
+        // Сохраняем хэш-таблицы со свободной адресацией
+        <span class="cov0" title="0">if _, err := fmt.Fprintf(writer, "HASHFREES %d\n", len(db.hashFrees)); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+        <span class="cov0" title="0">for name, hashTable := range db.hashFrees </span><span class="cov0" title="0">{
+                if _, err := fmt.Fprintf(writer, "HASHFREE %s\n", name); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">tableSize := hashTable.GetSize()
+                if _, err := fmt.Fprintf(writer, "%d\n", tableSize); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Сохраняем все непустые элементы
+                <span class="cov0" title="0">var elements []struct {
+                        key   string
+                        value string
+                }
+                table := hashTable.GetTable()
+                for i := 0; i &lt; tableSize; i++ </span><span class="cov0" title="0">{
+                        if table[i].first != "_empty_" </span><span class="cov0" title="0">{
+                                elements = append(elements, struct {
+                                        key   string
+                                        value string
+                                }{table[i].first, table[i].second})
+                        }</span>
+                }
+
+                <span class="cov0" title="0">if _, err := fmt.Fprintf(writer, "%d\n", len(elements)); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">for _, element := range elements </span><span class="cov0" title="0">{
+                        if _, err := fmt.Fprintf(writer, "%s\n", element.key); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">if _, err := fmt.Fprintf(writer, "%s\n", element.value); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                }
+        }
+
+        <span class="cov0" title="0">if err := writer.Flush(); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка сброса буфера: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">fmt.Printf("База данных сохранена в текстовом формате: %s\n", db.filename)</span>
+}
+
+func (db *Database) saveToBinaryFile() <span class="cov0" title="0">{
+        file, err := os.Create(db.filename)
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка, невозможно открыть файл %s\n", db.filename)
+                return
+        }</span>
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err := file.Close(); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка закрытия файла: %v\n", err)
+                }</span>
+        }()
+
+        // Сохраняем массивы
+        <span class="cov0" title="0">arrayCount := uint64(len(db.arrays))
+        if err := binary.Write(file, binary.LittleEndian, arrayCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for name, array := range db.arrays </span><span class="cov0" title="0">{
+                // Имя
+                nameBytes := []byte(name)
+                nameLength := uint64(len(nameBytes))
+                if err := binary.Write(file, binary.LittleEndian, nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">if _, err := file.Write(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Размер массива
+                <span class="cov0" title="0">arraySize := uint64(array.GetSize())
+                if err := binary.Write(file, binary.LittleEndian, arraySize); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Элементы массива
+                <span class="cov0" title="0">for i := 0; i &lt; array.GetSize(); i++ </span><span class="cov0" title="0">{
+                        element, ok := array.Get(i)
+                        if !ok </span><span class="cov0" title="0">{
+                                continue</span>
+                        }
+                        <span class="cov0" title="0">elementBytes := []byte(element)
+                        elementLength := uint64(len(elementBytes))
+                        if err := binary.Write(file, binary.LittleEndian, elementLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">if _, err := file.Write(elementBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                }
+        }
+
+        // Сохраняем односвязные списки
+        <span class="cov0" title="0">flistCount := uint64(len(db.flists))
+        if err := binary.Write(file, binary.LittleEndian, flistCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for name, flist := range db.flists </span><span class="cov0" title="0">{
+                // Имя
+                nameBytes := []byte(name)
+                nameLength := uint64(len(nameBytes))
+                if err := binary.Write(file, binary.LittleEndian, nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">if _, err := file.Write(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Количество элементов
+                <span class="cov0" title="0">elementCount := uint64(flist.Size())
+                if err := binary.Write(file, binary.LittleEndian, elementCount); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Элементы
+                <span class="cov0" title="0">current := flist.GetHead()
+                for current != nil </span><span class="cov0" title="0">{
+                        dataBytes := []byte(current.GetData())
+                        dataLength := uint64(len(dataBytes))
+                        if err := binary.Write(file, binary.LittleEndian, dataLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">if _, err := file.Write(dataBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">current = current.GetNext()</span>
+                }
+        }
+
+        // Сохраняем двусвязные списки
+        <span class="cov0" title="0">llistCount := uint64(len(db.llists))
+        if err := binary.Write(file, binary.LittleEndian, llistCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for name, llist := range db.llists </span><span class="cov0" title="0">{
+                // Имя
+                nameBytes := []byte(name)
+                nameLength := uint64(len(nameBytes))
+                if err := binary.Write(file, binary.LittleEndian, nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">if _, err := file.Write(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Количество элементов
+                <span class="cov0" title="0">elementCount := uint64(llist.Size())
+                if err := binary.Write(file, binary.LittleEndian, elementCount); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Элементы
+                <span class="cov0" title="0">current := llist.GetHead()
+                for current != nil </span><span class="cov0" title="0">{
+                        dataBytes := []byte(current.GetData())
+                        dataLength := uint64(len(dataBytes))
+                        if err := binary.Write(file, binary.LittleEndian, dataLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">if _, err := file.Write(dataBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">current = current.GetNext()</span>
+                }
+        }
+
+        // Сохраняем стеки
+        <span class="cov0" title="0">stackCount := uint64(len(db.stacks))
+        if err := binary.Write(file, binary.LittleEndian, stackCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for name, stack := range db.stacks </span><span class="cov0" title="0">{
+                // Имя
+                nameBytes := []byte(name)
+                nameLength := uint64(len(nameBytes))
+                if err := binary.Write(file, binary.LittleEndian, nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">if _, err := file.Write(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Количество элементов
+                <span class="cov0" title="0">elementCount := uint64(stack.Size())
+                if err := binary.Write(file, binary.LittleEndian, elementCount); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Элементы (сохраняем в обратном порядке для восстановления LIFO)
+                <span class="cov0" title="0">var temp []string
+                current := stack.GetHead()
+                for current != nil </span><span class="cov0" title="0">{
+                        temp = append(temp, current.GetData())
+                        current = current.GetNext()
+                }</span>
+
+                <span class="cov0" title="0">for i := len(temp) - 1; i &gt;= 0; i-- </span><span class="cov0" title="0">{
+                        dataBytes := []byte(temp[i])
+                        dataLength := uint64(len(dataBytes))
+                        if err := binary.Write(file, binary.LittleEndian, dataLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">if _, err := file.Write(dataBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                }
+        }
+
+        // Сохраняем очереди
+        <span class="cov0" title="0">queueCount := uint64(len(db.queues))
+        if err := binary.Write(file, binary.LittleEndian, queueCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for name, queue := range db.queues </span><span class="cov0" title="0">{
+                // Имя
+                nameBytes := []byte(name)
+                nameLength := uint64(len(nameBytes))
+                if err := binary.Write(file, binary.LittleEndian, nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">if _, err := file.Write(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Количество элементов
+                <span class="cov0" title="0">elementCount := uint64(queue.Size())
+                if err := binary.Write(file, binary.LittleEndian, elementCount); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Элементы
+                <span class="cov0" title="0">current := queue.GetHead()
+                for current != nil </span><span class="cov0" title="0">{
+                        dataBytes := []byte(current.GetData())
+                        dataLength := uint64(len(dataBytes))
+                        if err := binary.Write(file, binary.LittleEndian, dataLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">if _, err := file.Write(dataBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">current = current.GetNext()</span>
+                }
+        }
+
+        // Сохраняем деревья
+        <span class="cov0" title="0">treeCount := uint64(len(db.trees))
+        if err := binary.Write(file, binary.LittleEndian, treeCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for name, tree := range db.trees </span><span class="cov0" title="0">{
+                // Имя
+                nameBytes := []byte(name)
+                nameLength := uint64(len(nameBytes))
+                if err := binary.Write(file, binary.LittleEndian, nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">if _, err := file.Write(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Сохраняем дерево в сериализованном виде
+                <span class="cov0" title="0">treeData := db.saveTreeToString(tree.GetRoot())
+                dataCount := uint64(len(treeData))
+                if err := binary.Write(file, binary.LittleEndian, dataCount); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">for _, data := range treeData </span><span class="cov0" title="0">{
+                        dataBytes := []byte(data)
+                        dataLength := uint64(len(dataBytes))
+                        if err := binary.Write(file, binary.LittleEndian, dataLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">if _, err := file.Write(dataBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                }
+        }
+
+        // Сохраняем хэш-таблицы с цепочками
+        <span class="cov0" title="0">hashChainCount := uint64(len(db.hashChains))
+        if err := binary.Write(file, binary.LittleEndian, hashChainCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for name, hashTable := range db.hashChains </span><span class="cov0" title="0">{
+                // Имя
+                nameBytes := []byte(name)
+                nameLength := uint64(len(nameBytes))
+                if err := binary.Write(file, binary.LittleEndian, nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">if _, err := file.Write(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Размер таблицы
+                <span class="cov0" title="0">tableSize := uint64(hashTable.GetSize())
+                if err := binary.Write(file, binary.LittleEndian, tableSize); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Сохраняем все элементы
+                <span class="cov0" title="0">var elements []struct {
+                        key   string
+                        value string
+                }
+                table := hashTable.GetTable()
+                for i := 0; i &lt; hashTable.GetSize(); i++ </span><span class="cov0" title="0">{
+                        current := table[i]
+                        for current != nil </span><span class="cov0" title="0">{
+                                elements = append(elements, struct {
+                                        key   string
+                                        value string
+                                }{current.GetKey(), current.GetData()})
+                                current = current.GetNext()
+                        }</span>
+                }
+
+                <span class="cov0" title="0">elementCount := uint64(len(elements))
+                if err := binary.Write(file, binary.LittleEndian, elementCount); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">for _, element := range elements </span><span class="cov0" title="0">{
+                        // Ключ
+                        keyBytes := []byte(element.key)
+                        keyLength := uint64(len(keyBytes))
+                        if err := binary.Write(file, binary.LittleEndian, keyLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">if _, err := file.Write(keyBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+
+                        // Значение
+                        <span class="cov0" title="0">valueBytes := []byte(element.value)
+                        valueLength := uint64(len(valueBytes))
+                        if err := binary.Write(file, binary.LittleEndian, valueLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">if _, err := file.Write(valueBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                }
+        }
+
+        // Сохраняем хэш-таблицы со свободной адресацией
+        <span class="cov0" title="0">hashFreeCount := uint64(len(db.hashFrees))
+        if err := binary.Write(file, binary.LittleEndian, hashFreeCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка записи: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for name, hashTable := range db.hashFrees </span><span class="cov0" title="0">{
+                // Имя
+                nameBytes := []byte(name)
+                nameLength := uint64(len(nameBytes))
+                if err := binary.Write(file, binary.LittleEndian, nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">if _, err := file.Write(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Размер таблицы
+                <span class="cov0" title="0">tableSize := uint64(hashTable.GetSize())
+                if err := binary.Write(file, binary.LittleEndian, tableSize); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                // Сохраняем все непустые элементы
+                <span class="cov0" title="0">var elements []struct {
+                        key   string
+                        value string
+                }
+                table := hashTable.GetTable()
+                for i := 0; i &lt; hashTable.GetSize(); i++ </span><span class="cov0" title="0">{
+                        if table[i].first != "_empty_" </span><span class="cov0" title="0">{
+                                elements = append(elements, struct {
+                                        key   string
+                                        value string
+                                }{table[i].first, table[i].second})
+                        }</span>
+                }
+
+                <span class="cov0" title="0">elementCount := uint64(len(elements))
+                if err := binary.Write(file, binary.LittleEndian, elementCount); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка записи: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">for _, element := range elements </span><span class="cov0" title="0">{
+                        // Ключ
+                        keyBytes := []byte(element.key)
+                        keyLength := uint64(len(keyBytes))
+                        if err := binary.Write(file, binary.LittleEndian, keyLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">if _, err := file.Write(keyBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+
+                        // Значение
+                        <span class="cov0" title="0">valueBytes := []byte(element.value)
+                        valueLength := uint64(len(valueBytes))
+                        if err := binary.Write(file, binary.LittleEndian, valueLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">if _, err := file.Write(valueBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка записи: %v\n", err)
+                                return
+                        }</span>
+                }
+        }
+
+        <span class="cov0" title="0">fmt.Printf("База данных сохранена в бинарном формате: %s\n", db.filename)</span>
+}
+
+func (db *Database) loadFromTextFile() <span class="cov0" title="0">{
+        file, err := os.Open(db.filename)
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Файл %s ненайден, создан новый файл\n", db.filename)
+                return
+        }</span>
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err := file.Close(); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка закрытия файла: %v\n", err)
+                }</span>
+        }()
+
+        <span class="cov0" title="0">scanner := bufio.NewScanner(file)
+
+        for scanner.Scan() </span><span class="cov0" title="0">{
+                section := scanner.Text()
+                if section == "" </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+
+                <span class="cov0" title="0">parts := strings.Fields(section)
+                if len(parts) &lt; 2 </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+
+                <span class="cov0" title="0">sectionName := parts[0]
+
+                switch sectionName </span>{
+                case "ARRAYS":<span class="cov0" title="0">
+                        count, _ := strconv.Atoi(parts[1])
+                        for i := 0; i &lt; count; i++ </span><span class="cov0" title="0">{
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">typeLine := scanner.Text()
+                                typeParts := strings.Fields(typeLine)
+                                if len(typeParts) &lt; 3 </span><span class="cov0" title="0">{
+                                        continue</span>
+                                }
+                                <span class="cov0" title="0">name := typeParts[2]
+
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">sizeStr := scanner.Text()
+                                size, _ := strconv.Atoi(sizeStr)
+
+                                arr := NewArray()
+                                for j := 0; j &lt; size; j++ </span><span class="cov0" title="0">{
+                                        if !scanner.Scan() </span><span class="cov0" title="0">{
+                                                return
+                                        }</span>
+                                        <span class="cov0" title="0">value := scanner.Text()
+                                        arr.PushEnd(value)</span>
+                                }
+                                <span class="cov0" title="0">db.arrays[name] = arr</span>
+                        }
+
+                case "FLISTS":<span class="cov0" title="0">
+                        count, _ := strconv.Atoi(parts[1])
+                        for i := 0; i &lt; count; i++ </span><span class="cov0" title="0">{
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">typeLine := scanner.Text()
+                                typeParts := strings.Fields(typeLine)
+                                if len(typeParts) &lt; 3 </span><span class="cov0" title="0">{
+                                        continue</span>
+                                }
+                                <span class="cov0" title="0">name := typeParts[2]
+
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">elementCountStr := scanner.Text()
+                                elementCount, _ := strconv.Atoi(elementCountStr)
+
+                                flist := NewFList()
+                                if elementCount &gt; 0 </span><span class="cov0" title="0">{
+                                        var elements []string
+                                        for j := 0; j &lt; elementCount; j++ </span><span class="cov0" title="0">{
+                                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                                        return
+                                                }</span>
+                                                <span class="cov0" title="0">data := scanner.Text()
+                                                elements = append(elements, data)</span>
+                                        }
+                                        <span class="cov0" title="0">if len(elements) &gt; 0 </span><span class="cov0" title="0">{
+                                                flist.Create(elements[0])
+                                                for j := 1; j &lt; len(elements); j++ </span><span class="cov0" title="0">{
+                                                        flist.AddTail(elements[j])
+                                                }</span>
+                                        }
+                                }
+                                <span class="cov0" title="0">db.flists[name] = flist</span>
+                        }
+
+                case "LLISTS":<span class="cov0" title="0">
+                        count, _ := strconv.Atoi(parts[1])
+                        for i := 0; i &lt; count; i++ </span><span class="cov0" title="0">{
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">typeLine := scanner.Text()
+                                typeParts := strings.Fields(typeLine)
+                                if len(typeParts) &lt; 3 </span><span class="cov0" title="0">{
+                                        continue</span>
+                                }
+                                <span class="cov0" title="0">name := typeParts[2]
+
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">elementCountStr := scanner.Text()
+                                elementCount, _ := strconv.Atoi(elementCountStr)
+
+                                llist := NewLList()
+                                if elementCount &gt; 0 </span><span class="cov0" title="0">{
+                                        if !scanner.Scan() </span><span class="cov0" title="0">{
+                                                return
+                                        }</span>
+                                        <span class="cov0" title="0">data := scanner.Text()
+                                        llist.Create(data)
+
+                                        for j := 1; j &lt; elementCount; j++ </span><span class="cov0" title="0">{
+                                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                                        return
+                                                }</span>
+                                                <span class="cov0" title="0">data = scanner.Text()
+                                                llist.AddTail(data)</span>
+                                        }
+                                }
+                                <span class="cov0" title="0">db.llists[name] = llist</span>
+                        }
+
+                case "STACKS":<span class="cov0" title="0">
+                        count, _ := strconv.Atoi(parts[1])
+                        for i := 0; i &lt; count; i++ </span><span class="cov0" title="0">{
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">typeLine := scanner.Text()
+                                typeParts := strings.Fields(typeLine)
+                                if len(typeParts) &lt; 3 </span><span class="cov0" title="0">{
+                                        continue</span>
+                                }
+                                <span class="cov0" title="0">name := typeParts[2]
+
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">elementCountStr := scanner.Text()
+                                elementCount, _ := strconv.Atoi(elementCountStr)
+
+                                stack := NewStack()
+                                if elementCount &gt; 0 </span><span class="cov0" title="0">{
+                                        var temp []string
+                                        for j := 0; j &lt; elementCount; j++ </span><span class="cov0" title="0">{
+                                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                                        return
+                                                }</span>
+                                                <span class="cov0" title="0">value := scanner.Text()
+                                                temp = append(temp, value)</span>
+                                        }
+                                        <span class="cov0" title="0">stack.Create(temp[elementCount-1])
+                                        for j := elementCount - 2; j &gt;= 0; j-- </span><span class="cov0" title="0">{
+                                                stack.Push(temp[j])
+                                        }</span>
+                                }
+                                <span class="cov0" title="0">db.stacks[name] = stack</span>
+                        }
+
+                case "QUEUES":<span class="cov0" title="0">
+                        count, _ := strconv.Atoi(parts[1])
+                        for i := 0; i &lt; count; i++ </span><span class="cov0" title="0">{
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">typeLine := scanner.Text()
+                                typeParts := strings.Fields(typeLine)
+                                if len(typeParts) &lt; 3 </span><span class="cov0" title="0">{
+                                        continue</span>
+                                }
+                                <span class="cov0" title="0">name := typeParts[2]
+
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">elementCountStr := scanner.Text()
+                                elementCount, _ := strconv.Atoi(elementCountStr)
+
+                                queue := NewQueue()
+                                if elementCount &gt; 0 </span><span class="cov0" title="0">{
+                                        if !scanner.Scan() </span><span class="cov0" title="0">{
+                                                return
+                                        }</span>
+                                        <span class="cov0" title="0">data := scanner.Text()
+                                        queue.Create(data)
+
+                                        for j := 1; j &lt; elementCount; j++ </span><span class="cov0" title="0">{
+                                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                                        return
+                                                }</span>
+                                                <span class="cov0" title="0">data = scanner.Text()
+                                                queue.Push(data)</span>
+                                        }
+                                }
+                                <span class="cov0" title="0">db.queues[name] = queue</span>
+                        }
+
+                case "TREES":<span class="cov0" title="0">
+                        count, _ := strconv.Atoi(parts[1])
+                        for i := 0; i &lt; count; i++ </span><span class="cov0" title="0">{
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">typeLine := scanner.Text()
+                                typeParts := strings.Fields(typeLine)
+                                if len(typeParts) &lt; 3 </span><span class="cov0" title="0">{
+                                        continue</span>
+                                }
+                                <span class="cov0" title="0">name := typeParts[2]
+
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">elementCountStr := scanner.Text()
+                                elementCount, _ := strconv.Atoi(elementCountStr)
+
+                                tree := NewRBTree()
+                                if elementCount &gt; 0 </span><span class="cov0" title="0">{
+                                        var treeData []string
+                                        for j := 0; j &lt; elementCount; j++ </span><span class="cov0" title="0">{
+                                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                                        return
+                                                }</span>
+                                                <span class="cov0" title="0">data := scanner.Text()
+                                                treeData = append(treeData, data)</span>
+                                        }
+                                        <span class="cov0" title="0">index := 0
+                                        tree.SetRoot(db.loadTreeFromString(treeData, 0, &amp;index))
+                                        // Восстанавливаем размер
+                                        tree.size = len(treeData) / 5</span> // приблизительный расчет
+                                }
+                                <span class="cov0" title="0">db.trees[name] = tree</span>
+                        }
+
+                case "HASHCHAINS":<span class="cov0" title="0">
+                        count, _ := strconv.Atoi(parts[1])
+                        for i := 0; i &lt; count; i++ </span><span class="cov0" title="0">{
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">typeLine := scanner.Text()
+                                typeParts := strings.Fields(typeLine)
+                                if len(typeParts) &lt; 3 </span><span class="cov0" title="0">{
+                                        continue</span>
+                                }
+                                <span class="cov0" title="0">name := typeParts[2]
+
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">tableSizeStr := scanner.Text()
+                                tableSize, _ := strconv.Atoi(tableSizeStr)
+
+                                hashTable := NewHashTableChain(tableSize)
+
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">elementCountStr := scanner.Text()
+                                elementCount, _ := strconv.Atoi(elementCountStr)
+
+                                for j := 0; j &lt; elementCount; j++ </span><span class="cov0" title="0">{
+                                        if !scanner.Scan() </span><span class="cov0" title="0">{
+                                                return
+                                        }</span>
+                                        <span class="cov0" title="0">key := scanner.Text()
+                                        if !scanner.Scan() </span><span class="cov0" title="0">{
+                                                return
+                                        }</span>
+                                        <span class="cov0" title="0">value := scanner.Text()
+                                        hashTable.Insert(key, value)</span>
+                                }
+                                <span class="cov0" title="0">db.hashChains[name] = hashTable</span>
+                        }
+
+                case "HASHFREES":<span class="cov0" title="0">
+                        count, _ := strconv.Atoi(parts[1])
+                        for i := 0; i &lt; count; i++ </span><span class="cov0" title="0">{
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">typeLine := scanner.Text()
+                                typeParts := strings.Fields(typeLine)
+                                if len(typeParts) &lt; 3 </span><span class="cov0" title="0">{
+                                        continue</span>
+                                }
+                                <span class="cov0" title="0">name := typeParts[2]
+
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">tableSizeStr := scanner.Text()
+                                tableSize, _ := strconv.Atoi(tableSizeStr)
+
+                                hashTable := NewHashTableFree(tableSize)
+
+                                if !scanner.Scan() </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">elementCountStr := scanner.Text()
+                                elementCount, _ := strconv.Atoi(elementCountStr)
+
+                                for j := 0; j &lt; elementCount; j++ </span><span class="cov0" title="0">{
+                                        if !scanner.Scan() </span><span class="cov0" title="0">{
+                                                return
+                                        }</span>
+                                        <span class="cov0" title="0">key := scanner.Text()
+                                        if !scanner.Scan() </span><span class="cov0" title="0">{
+                                                return
+                                        }</span>
+                                        <span class="cov0" title="0">value := scanner.Text()
+                                        hashTable.Insert(key, value)</span>
+                                }
+                                <span class="cov0" title="0">db.hashFrees[name] = hashTable</span>
+                        }
+                }
+        }
+
+        <span class="cov0" title="0">fmt.Printf("База данных загружена из текстового файла: %s\n", db.filename)</span>
+}
+
+func (db *Database) loadFromBinaryFile() <span class="cov0" title="0">{
+        file, err := os.Open(db.filename)
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Файл %s ненайден, создан новый файл\n", db.filename)
+                return
+        }</span>
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err := file.Close(); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка закрытия файла: %v\n", err)
+                }</span>
+        }()
+
+        // Загружаем массивы
+        <span class="cov0" title="0">var arrayCount uint64
+        if err := binary.Read(file, binary.LittleEndian, &amp;arrayCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка чтения: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for i := uint64(0); i &lt; arrayCount; i++ </span><span class="cov0" title="0">{
+                var nameLength uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">nameBytes := make([]byte, nameLength)
+                if _, err := file.Read(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">name := string(nameBytes)
+
+                var arraySize uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;arraySize); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">arr := NewArray()
+                for j := uint64(0); j &lt; arraySize; j++ </span><span class="cov0" title="0">{
+                        var elementLength uint64
+                        if err := binary.Read(file, binary.LittleEndian, &amp;elementLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка чтения: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">elementBytes := make([]byte, elementLength)
+                        if _, err := file.Read(elementBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка чтения: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">element := string(elementBytes)
+                        arr.PushEnd(element)</span>
+                }
+                <span class="cov0" title="0">db.arrays[name] = arr</span>
+        }
+
+        // Загружаем односвязные списки
+        <span class="cov0" title="0">var flistCount uint64
+        if err := binary.Read(file, binary.LittleEndian, &amp;flistCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка чтения: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for i := uint64(0); i &lt; flistCount; i++ </span><span class="cov0" title="0">{
+                var nameLength uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">nameBytes := make([]byte, nameLength)
+                if _, err := file.Read(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">name := string(nameBytes)
+
+                var elementCount uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;elementCount); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">flist := NewFList()
+                if elementCount &gt; 0 </span><span class="cov0" title="0">{
+                        var elements []string
+                        for j := uint64(0); j &lt; elementCount; j++ </span><span class="cov0" title="0">{
+                                var dataLength uint64
+                                if err := binary.Read(file, binary.LittleEndian, &amp;dataLength); err != nil </span><span class="cov0" title="0">{
+                                        fmt.Printf("Ошибка чтения: %v\n", err)
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">dataBytes := make([]byte, dataLength)
+                                if _, err := file.Read(dataBytes); err != nil </span><span class="cov0" title="0">{
+                                        fmt.Printf("Ошибка чтения: %v\n", err)
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">elements = append(elements, string(dataBytes))</span>
+                        }
+                        <span class="cov0" title="0">if len(elements) &gt; 0 </span><span class="cov0" title="0">{
+                                flist.Create(elements[0])
+                                for j := 1; j &lt; len(elements); j++ </span><span class="cov0" title="0">{
+                                        flist.AddTail(elements[j])
+                                }</span>
+                        }
+                }
+                <span class="cov0" title="0">db.flists[name] = flist</span>
+        }
+
+        // Загружаем двусвязные списки
+        <span class="cov0" title="0">var llistCount uint64
+        if err := binary.Read(file, binary.LittleEndian, &amp;llistCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка чтения: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for i := uint64(0); i &lt; llistCount; i++ </span><span class="cov0" title="0">{
+                var nameLength uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">nameBytes := make([]byte, nameLength)
+                if _, err := file.Read(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">name := string(nameBytes)
+
+                var elementCount uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;elementCount); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">llist := NewLList()
+                if elementCount &gt; 0 </span><span class="cov0" title="0">{
+                        var elements []string
+                        for j := uint64(0); j &lt; elementCount; j++ </span><span class="cov0" title="0">{
+                                var dataLength uint64
+                                if err := binary.Read(file, binary.LittleEndian, &amp;dataLength); err != nil </span><span class="cov0" title="0">{
+                                        fmt.Printf("Ошибка чтения: %v\n", err)
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">dataBytes := make([]byte, dataLength)
+                                if _, err := file.Read(dataBytes); err != nil </span><span class="cov0" title="0">{
+                                        fmt.Printf("Ошибка чтения: %v\n", err)
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">elements = append(elements, string(dataBytes))</span>
+                        }
+                        <span class="cov0" title="0">if len(elements) &gt; 0 </span><span class="cov0" title="0">{
+                                llist.Create(elements[0])
+                                for j := 1; j &lt; len(elements); j++ </span><span class="cov0" title="0">{
+                                        llist.AddTail(elements[j])
+                                }</span>
+                        }
+                }
+                <span class="cov0" title="0">db.llists[name] = llist</span>
+        }
+
+        // Загружаем стеки
+        <span class="cov0" title="0">var stackCount uint64
+        if err := binary.Read(file, binary.LittleEndian, &amp;stackCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка чтения: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for i := uint64(0); i &lt; stackCount; i++ </span><span class="cov0" title="0">{
+                var nameLength uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">nameBytes := make([]byte, nameLength)
+                if _, err := file.Read(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">name := string(nameBytes)
+
+                var elementCount uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;elementCount); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">stack := NewStack()
+                if elementCount &gt; 0 </span><span class="cov0" title="0">{
+                        var elements []string
+                        for j := uint64(0); j &lt; elementCount; j++ </span><span class="cov0" title="0">{
+                                var dataLength uint64
+                                if err := binary.Read(file, binary.LittleEndian, &amp;dataLength); err != nil </span><span class="cov0" title="0">{
+                                        fmt.Printf("Ошибка чтения: %v\n", err)
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">dataBytes := make([]byte, dataLength)
+                                if _, err := file.Read(dataBytes); err != nil </span><span class="cov0" title="0">{
+                                        fmt.Printf("Ошибка чтения: %v\n", err)
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">elements = append(elements, string(dataBytes))</span>
+                        }
+                        // Восстанавливаем в обратном порядке для LIFO
+                        <span class="cov0" title="0">if len(elements) &gt; 0 </span><span class="cov0" title="0">{
+                                stack.Create(elements[len(elements)-1])
+                                for j := len(elements) - 2; j &gt;= 0; j-- </span><span class="cov0" title="0">{
+                                        stack.Push(elements[j])
+                                }</span>
+                        }
+                }
+                <span class="cov0" title="0">db.stacks[name] = stack</span>
+        }
+
+        // Загружаем очереди
+        <span class="cov0" title="0">var queueCount uint64
+        if err := binary.Read(file, binary.LittleEndian, &amp;queueCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка чтения: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for i := uint64(0); i &lt; queueCount; i++ </span><span class="cov0" title="0">{
+                var nameLength uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">nameBytes := make([]byte, nameLength)
+                if _, err := file.Read(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">name := string(nameBytes)
+
+                var elementCount uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;elementCount); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">queue := NewQueue()
+                if elementCount &gt; 0 </span><span class="cov0" title="0">{
+                        var elements []string
+                        for j := uint64(0); j &lt; elementCount; j++ </span><span class="cov0" title="0">{
+                                var dataLength uint64
+                                if err := binary.Read(file, binary.LittleEndian, &amp;dataLength); err != nil </span><span class="cov0" title="0">{
+                                        fmt.Printf("Ошибка чтения: %v\n", err)
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">dataBytes := make([]byte, dataLength)
+                                if _, err := file.Read(dataBytes); err != nil </span><span class="cov0" title="0">{
+                                        fmt.Printf("Ошибка чтения: %v\n", err)
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">elements = append(elements, string(dataBytes))</span>
+                        }
+                        <span class="cov0" title="0">if len(elements) &gt; 0 </span><span class="cov0" title="0">{
+                                queue.Create(elements[0])
+                                for j := 1; j &lt; len(elements); j++ </span><span class="cov0" title="0">{
+                                        queue.Push(elements[j])
+                                }</span>
+                        }
+                }
+                <span class="cov0" title="0">db.queues[name] = queue</span>
+        }
+
+        // Загружаем деревья
+        <span class="cov0" title="0">var treeCount uint64
+        if err := binary.Read(file, binary.LittleEndian, &amp;treeCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка чтения: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for i := uint64(0); i &lt; treeCount; i++ </span><span class="cov0" title="0">{
+                var nameLength uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">nameBytes := make([]byte, nameLength)
+                if _, err := file.Read(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">name := string(nameBytes)
+
+                var dataCount uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;dataCount); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">var treeData []string
+                for j := uint64(0); j &lt; dataCount; j++ </span><span class="cov0" title="0">{
+                        var dataLength uint64
+                        if err := binary.Read(file, binary.LittleEndian, &amp;dataLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка чтения: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">dataBytes := make([]byte, dataLength)
+                        if _, err := file.Read(dataBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка чтения: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">treeData = append(treeData, string(dataBytes))</span>
+                }
+
+                <span class="cov0" title="0">tree := NewRBTree()
+                if len(treeData) &gt; 0 </span><span class="cov0" title="0">{
+                        index := 0
+                        tree.SetRoot(db.loadTreeFromString(treeData, 0, &amp;index))
+                        // Восстанавливаем размер
+                        tree.size = len(treeData) / 5 // приблизительный расчет
+                }</span>
+                <span class="cov0" title="0">db.trees[name] = tree</span>
+        }
+
+        // Загружаем хэш-таблицы с цепочками
+        <span class="cov0" title="0">var hashChainCount uint64
+        if err := binary.Read(file, binary.LittleEndian, &amp;hashChainCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка чтения: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for i := uint64(0); i &lt; hashChainCount; i++ </span><span class="cov0" title="0">{
+                var nameLength uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">nameBytes := make([]byte, nameLength)
+                if _, err := file.Read(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">name := string(nameBytes)
+
+                var tableSize uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;tableSize); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">hashTable := NewHashTableChain(int(tableSize))
+
+                var elementCount uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;elementCount); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">for j := uint64(0); j &lt; elementCount; j++ </span><span class="cov0" title="0">{
+                        var keyLength uint64
+                        if err := binary.Read(file, binary.LittleEndian, &amp;keyLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка чтения: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">keyBytes := make([]byte, keyLength)
+                        if _, err := file.Read(keyBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка чтения: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">key := string(keyBytes)
+
+                        var valueLength uint64
+                        if err := binary.Read(file, binary.LittleEndian, &amp;valueLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка чтения: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">valueBytes := make([]byte, valueLength)
+                        if _, err := file.Read(valueBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка чтения: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">value := string(valueBytes)
+
+                        hashTable.Insert(key, value)</span>
+                }
+                <span class="cov0" title="0">db.hashChains[name] = hashTable</span>
+        }
+
+        // Загружаем хэш-таблицы со свободной адресацией
+        <span class="cov0" title="0">var hashFreeCount uint64
+        if err := binary.Read(file, binary.LittleEndian, &amp;hashFreeCount); err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("Ошибка чтения: %v\n", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">for i := uint64(0); i &lt; hashFreeCount; i++ </span><span class="cov0" title="0">{
+                var nameLength uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;nameLength); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">nameBytes := make([]byte, nameLength)
+                if _, err := file.Read(nameBytes); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">name := string(nameBytes)
+
+                var tableSize uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;tableSize); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">hashTable := NewHashTableFree(int(tableSize))
+
+                var elementCount uint64
+                if err := binary.Read(file, binary.LittleEndian, &amp;elementCount); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("Ошибка чтения: %v\n", err)
+                        return
+                }</span>
+
+                <span class="cov0" title="0">for j := uint64(0); j &lt; elementCount; j++ </span><span class="cov0" title="0">{
+                        var keyLength uint64
+                        if err := binary.Read(file, binary.LittleEndian, &amp;keyLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка чтения: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">keyBytes := make([]byte, keyLength)
+                        if _, err := file.Read(keyBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка чтения: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">key := string(keyBytes)
+
+                        var valueLength uint64
+                        if err := binary.Read(file, binary.LittleEndian, &amp;valueLength); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка чтения: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">valueBytes := make([]byte, valueLength)
+                        if _, err := file.Read(valueBytes); err != nil </span><span class="cov0" title="0">{
+                                fmt.Printf("Ошибка чтения: %v\n", err)
+                                return
+                        }</span>
+                        <span class="cov0" title="0">value := string(valueBytes)
+
+                        hashTable.Insert(key, value)</span>
+                }
+                <span class="cov0" title="0">db.hashFrees[name] = hashTable</span>
+        }
+
+        <span class="cov0" title="0">fmt.Printf("База данных загружена из бинарного файла: %s\n", db.filename)</span>
+}
+
+func (db *Database) saveTreeToString(node *RBNode) []string <span class="cov0" title="0">{
+        if node == nil </span><span class="cov0" title="0">{
+                return []string{"NULL"}
+        }</span>
+
+        <span class="cov0" title="0">var result []string
+        result = append(result, strconv.Itoa(node.data))
+
+        if node.color == RED </span><span class="cov0" title="0">{
+                result = append(result, "RED")
+        }</span> else<span class="cov0" title="0"> {
+                result = append(result, "BLACK")
+        }</span>
+
+        <span class="cov0" title="0">leftResult := db.saveTreeToString(node.left)
+        rightResult := db.saveTreeToString(node.right)
+
+        result = append(result, leftResult...)
+        result = append(result, rightResult...)
+
+        return result</span>
+}
+
+func (db *Database) loadTreeFromString(data []string, index int, newIndex *int) *RBNode <span class="cov0" title="0">{
+        if index &gt;= len(data) || data[index] == "NULL" </span><span class="cov0" title="0">{
+                *newIndex = index + 1
+                return nil
+        }</span>
+
+        <span class="cov0" title="0">nodeData, _ := strconv.Atoi(data[index])
+        colorStr := data[index+1]
+
+        var color Color
+        if colorStr == "RED" </span><span class="cov0" title="0">{
+                color = RED
+        }</span> else<span class="cov0" title="0"> {
+                color = BLACK
+        }</span>
+
+        <span class="cov0" title="0">node := NewRBNode(nodeData, color, nil, nil, nil)
+
+        node.left = db.loadTreeFromString(data, index+2, newIndex)
+        if node.left != nil </span><span class="cov0" title="0">{
+                node.left.parent = node
+        }</span>
+
+        <span class="cov0" title="0">node.right = db.loadTreeFromString(data, *newIndex, newIndex)
+        if node.right != nil </span><span class="cov0" title="0">{
+                node.right.parent = node
+        }</span>
+
+        <span class="cov0" title="0">return node</span>
+}
+
+func (db *Database) ExecuteQuery(query string) string <span class="cov0" title="0">{
+        tokens := strings.Fields(query)
+        if len(tokens) == 0 </span><span class="cov0" title="0">{
+                return "Ошибка, запрос пуст"
+        }</span>
+
+        <span class="cov0" title="0">command := strings.ToUpper(tokens[0])
+
+        // ==================== МАССИВЫ ====================
+        if command == "MCREATE" &amp;&amp; len(tokens) == 2 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                db.arrays[name] = NewArray()
+                return "Массив создан: " + name
+
+        }</span> else<span class="cov0" title="0"> if command == "MSIZE" &amp;&amp; len(tokens) == 2 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                if array, exists := db.arrays[name]; exists </span><span class="cov0" title="0">{
+                        size := array.GetSize()
+                        return "Размер массива: " + strconv.Itoa(size)
+                }</span>
+                <span class="cov0" title="0">return "Массив не найден"</span>
+
+        } else<span class="cov0" title="0"> if command == "MPUSHEND" &amp;&amp; len(tokens) == 3 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                value := tokens[2]
+
+                if _, exists := db.arrays[name]; !exists </span><span class="cov0" title="0">{
+                        db.arrays[name] = NewArray()
+                }</span>
+                <span class="cov0" title="0">db.arrays[name].PushEnd(value)
+                return "Добавлено в массив " + name + ": " + value</span>
+
+        } else<span class="cov0" title="0"> if command == "MPUSH" &amp;&amp; len(tokens) == 4 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                index, err := strconv.Atoi(tokens[2])
+                if err != nil </span><span class="cov0" title="0">{
+                        return "Некорректный индекс"
+                }</span>
+                <span class="cov0" title="0">value := tokens[3]
+
+                if _, exists := db.arrays[name]; !exists </span><span class="cov0" title="0">{
+                        db.arrays[name] = NewArray()
+                }</span>
+                <span class="cov0" title="0">success := db.arrays[name].Push(value, index)
+                if success </span><span class="cov0" title="0">{
+                        return "Добавлено в массив " + name + " по индексу " + tokens[2] + ": " + value
+                }</span>
+                <span class="cov0" title="0">return "Ошибка при добавлении в массив"</span>
+
+        } else<span class="cov0" title="0"> if command == "MDEL" &amp;&amp; len(tokens) == 3 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                index, err := strconv.Atoi(tokens[2])
+                if err != nil </span><span class="cov0" title="0">{
+                        return "Некорректный индекс"
+                }</span>
+
+                <span class="cov0" title="0">if array, exists := db.arrays[name]; exists </span><span class="cov0" title="0">{
+                        success := array.Remove(index)
+                        if success </span><span class="cov0" title="0">{
+                                return "Удален элемент из массива " + name + " по индексу " + tokens[2]
+                        }</span>
+                        <span class="cov0" title="0">return "Ошибка при удалении элемента"</span>
+                }
+                <span class="cov0" title="0">return "Массив не найден"</span>
+
+        } else<span class="cov0" title="0"> if command == "MGET" &amp;&amp; len(tokens) == 3 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                index, err := strconv.Atoi(tokens[2])
+                if err != nil </span><span class="cov0" title="0">{
+                        return "Некорректный индекс"
+                }</span>
+
+                <span class="cov0" title="0">if array, exists := db.arrays[name]; exists </span><span class="cov0" title="0">{
+                        value, success := array.Get(index)
+                        if success </span><span class="cov0" title="0">{
+                                return "Элемент массива " + name + "[" + tokens[2] + "] = " + value
+                        }</span>
+                        <span class="cov0" title="0">return "Ошибка при получении элемента"</span>
+                }
+                <span class="cov0" title="0">return "Массив не найден"</span>
+
+        } else<span class="cov0" title="0"> if command == "MPRINT" &amp;&amp; len(tokens) == 2 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                if array, exists := db.arrays[name]; exists </span><span class="cov0" title="0">{
+                        data := array.GetData()
+                        if len(data) == 0 </span><span class="cov0" title="0">{
+                                return "Массив " + name + " пуст"
+                        }</span>
+                        <span class="cov0" title="0">result := "Массив " + name + ":\n"
+                        for i, item := range data </span><span class="cov0" title="0">{
+                                result += fmt.Sprintf("[%d]: %s\n", i, item)
+                        }</span>
+                        <span class="cov0" title="0">return result</span>
+                }
+                <span class="cov0" title="0">return "Массив не найден"</span>
+
+                // ==================== ХЭШ-ТАБЛИЦЫ С ЦЕПОЧКАМИ ====================
+        } else<span class="cov0" title="0"> if command == "CHAINHASH_CREATE" &amp;&amp; len(tokens) == 3 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                size, err := strconv.Atoi(tokens[2])
+                if err != nil </span><span class="cov0" title="0">{
+                        return "Некорректный размер"
+                }</span>
+
+                <span class="cov0" title="0">db.hashChains[name] = NewHashTableChain(size)
+                return "Хэш-таблица с цепочками создана: " + name + " размером " + tokens[2]</span>
+
+        } else<span class="cov0" title="0"> if command == "CHAINHASH_INSERT" &amp;&amp; len(tokens) == 4 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                key := tokens[2]
+                value := tokens[3]
+
+                if hashTable, exists := db.hashChains[name]; exists </span><span class="cov0" title="0">{
+                        success := hashTable.Insert(key, value)
+                        if success </span><span class="cov0" title="0">{
+                                return "Добавлено в хэш-таблицу " + name + ": ключ='" + key + "', значение='" + value + "'"
+                        }</span>
+                        <span class="cov0" title="0">return "Ошибка при добавлении в хэш-таблицу"</span>
+                }
+                <span class="cov0" title="0">return "Хэш-таблица с цепочками не найдена: " + name</span>
+
+        } else<span class="cov0" title="0"> if command == "CHAINHASH_REMOVE" &amp;&amp; len(tokens) == 3 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                key := tokens[2]
+
+                if hashTable, exists := db.hashChains[name]; exists </span><span class="cov0" title="0">{
+                        success := hashTable.Remove(key)
+                        if success </span><span class="cov0" title="0">{
+                                return "Удалено из хэш-таблицы " + name + ": ключ='" + key + "'"
+                        }</span>
+                        <span class="cov0" title="0">return "Ключ не найден в хэш-таблице"</span>
+                }
+                <span class="cov0" title="0">return "Хэш-таблица с цепочками не найдена: " + name</span>
+
+        } else<span class="cov0" title="0"> if command == "CHAINHASH_FIND" &amp;&amp; len(tokens) == 3 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                key := tokens[2]
+
+                if hashTable, exists := db.hashChains[name]; exists </span><span class="cov0" title="0">{
+                        value, found := hashTable.Find(key)
+                        if found </span><span class="cov0" title="0">{
+                                return "Найден в хэш-таблице " + name + ": ключ='" + key + "', значение='" + value + "'"
+                        }</span>
+                        <span class="cov0" title="0">return "Ключ не найден в хэш-таблице"</span>
+                }
+                <span class="cov0" title="0">return "Хэш-таблица с цепочками не найдена: " + name</span>
+
+        } else<span class="cov0" title="0"> if command == "CHAINHASH_PRINT" &amp;&amp; len(tokens) == 2 </span><span class="cov0" title="0">{
+                name := tokens[1]
+
+                if hashTable, exists := db.hashChains[name]; exists </span><span class="cov0" title="0">{
+                        tableSize, totalElements, _ := hashTable.GetStats()
+                        result := fmt.Sprintf("Хэш-таблица %s:\n", name)
+                        result += fmt.Sprintf("Размер таблицы: %d\n", tableSize)
+                        result += fmt.Sprintf("Всего элементов: %d\n", totalElements)
+                        result += "Цепочки:\n"
+
+                        table := hashTable.GetTable()
+                        for i := 0; i &lt; tableSize; i++ </span><span class="cov0" title="0">{
+                                result += fmt.Sprintf("[%d]: ", i)
+                                current := table[i]
+                                if current == nil </span><span class="cov0" title="0">{
+                                        result += "пусто\n"
+                                }</span> else<span class="cov0" title="0"> {
+                                        for current != nil </span><span class="cov0" title="0">{
+                                                result += fmt.Sprintf("(%s, %s)", current.GetKey(), current.GetData())
+                                                if current.GetNext() != nil </span><span class="cov0" title="0">{
+                                                        result += " -&gt; "
+                                                }</span>
+                                                <span class="cov0" title="0">current = current.GetNext()</span>
+                                        }
+                                        <span class="cov0" title="0">result += "\n"</span>
+                                }
+                        }
+                        <span class="cov0" title="0">return result</span>
+                }
+                <span class="cov0" title="0">return "Хэш-таблица с цепочками не найдена: " + name</span>
+
+                // ==================== ХЭШ-ТАБЛИЦЫ СО СВОБОДНОЙ АДРЕСАЦИЕЙ ====================
+        } else<span class="cov0" title="0"> if command == "FREEHASH_CREATE" &amp;&amp; len(tokens) == 3 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                size, err := strconv.Atoi(tokens[2])
+                if err != nil </span><span class="cov0" title="0">{
+                        return "Некорректный размер"
+                }</span>
+
+                <span class="cov0" title="0">db.hashFrees[name] = NewHashTableFree(size)
+                return "Хэш-таблица со свободной адресацией создана: " + name + " размером " + tokens[2]</span>
+
+        } else<span class="cov0" title="0"> if command == "FREEHASH_INSERT" &amp;&amp; len(tokens) == 4 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                key := tokens[2]
+                value := tokens[3]
+
+                if hashTable, exists := db.hashFrees[name]; exists </span><span class="cov0" title="0">{
+                        success := hashTable.Insert(key, value)
+                        if success </span><span class="cov0" title="0">{
+                                return "Добавлено в хэш-таблицу " + name + ": ключ='" + key + "', значение='" + value + "'"
+                        }</span>
+                        <span class="cov0" title="0">return "Не удалось добавить элемент (нет свободного места)"</span>
+                }
+                <span class="cov0" title="0">return "Хэш-таблица со свободной адресацией не найдена: " + name</span>
+
+        } else<span class="cov0" title="0"> if command == "FREEHASH_REMOVE" &amp;&amp; len(tokens) == 3 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                key := tokens[2]
+
+                if hashTable, exists := db.hashFrees[name]; exists </span><span class="cov0" title="0">{
+                        success := hashTable.Remove(key)
+                        if success </span><span class="cov0" title="0">{
+                                return "Удалено из хэш-таблицы " + name + ": ключ='" + key + "'"
+                        }</span>
+                        <span class="cov0" title="0">return "Ключ не найден в хэш-таблице"</span>
+                }
+                <span class="cov0" title="0">return "Хэш-таблица со свободной адресацией не найдена: " + name</span>
+
+        } else<span class="cov0" title="0"> if command == "FREEHASH_FIND" &amp;&amp; len(tokens) == 3 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                key := tokens[2]
+
+                if hashTable, exists := db.hashFrees[name]; exists </span><span class="cov0" title="0">{
+                        value, found := hashTable.Find(key)
+                        if found </span><span class="cov0" title="0">{
+                                return "Найден в хэш-таблице " + name + ": ключ='" + key + "', значение='" + value + "'"
+                        }</span>
+                        <span class="cov0" title="0">return "Ключ не найден в хэш-таблице"</span>
+                }
+                <span class="cov0" title="0">return "Хэш-таблица со свободной адресацией не найдена: " + name</span>
+
+        } else<span class="cov0" title="0"> if command == "FREEHASH_PRINT" &amp;&amp; len(tokens) == 2 </span><span class="cov0" title="0">{
+                name := tokens[1]
+
+                if hashTable, exists := db.hashFrees[name]; exists </span><span class="cov0" title="0">{
+                        tableSize, occupied := hashTable.GetStats()
+                        result := fmt.Sprintf("Хэш-таблица %s:\n", name)
+                        result += fmt.Sprintf("Размер таблицы: %d\n", tableSize)
+                        result += fmt.Sprintf("Занято ячеек: %d\n", occupied)
+                        result += fmt.Sprintf("Коэффициент заполнения: %.2f\n", float64(occupied)/float64(tableSize))
+                        result += "Содержимое:\n"
+
+                        table := hashTable.GetTable()
+                        for i := 0; i &lt; tableSize; i++ </span><span class="cov0" title="0">{
+                                result += fmt.Sprintf("[%d]: ", i)
+                                if table[i].first == "_empty_" </span><span class="cov0" title="0">{
+                                        result += "пусто\n"
+                                }</span> else<span class="cov0" title="0"> {
+                                        result += fmt.Sprintf("(%s, %s)\n", table[i].first, table[i].second)
+                                }</span>
+                        }
+                        <span class="cov0" title="0">return result</span>
+                }
+                <span class="cov0" title="0">return "Хэш-таблица со свободной адресацией не найдена: " + name</span>
+
+        } else<span class="cov0" title="0"> if command == "FPRINT" &amp;&amp; len(tokens) == 2 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                if flist, exists := db.flists[name]; exists </span><span class="cov0" title="0">{
+                        result := "Односвязный список " + name + ":\n"
+                        current := flist.GetHead()
+                        index := 0
+                        for current != nil </span><span class="cov0" title="0">{
+                                result += fmt.Sprintf("[%d]: %s\n", index, current.GetData())
+                                current = current.GetNext()
+                                index++
+                        }</span>
+                        <span class="cov0" title="0">if index == 0 </span><span class="cov0" title="0">{
+                                result = "Список " + name + " пуст"
+                        }</span>
+                        <span class="cov0" title="0">return result</span>
+                }
+                <span class="cov0" title="0">return "Список не найден"</span>
+
+        } else<span class="cov0" title="0"> if command == "LPRINT" &amp;&amp; len(tokens) == 2 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                if llist, exists := db.llists[name]; exists </span><span class="cov0" title="0">{
+                        result := "Двусвязный список " + name + ":\n"
+                        current := llist.GetHead()
+                        index := 0
+                        for current != nil </span><span class="cov0" title="0">{
+                                prevData := "nil"
+                                if current.GetPrevious() != nil </span><span class="cov0" title="0">{
+                                        prevData = current.GetPrevious().GetData()
+                                }</span>
+                                <span class="cov0" title="0">nextData := "nil"
+                                if current.GetNext() != nil </span><span class="cov0" title="0">{
+                                        nextData = current.GetNext().GetData()
+                                }</span>
+                                <span class="cov0" title="0">result += fmt.Sprintf("[%d]: %s (prev: %s, next: %s)\n", index, current.GetData(), prevData, nextData)
+                                current = current.GetNext()
+                                index++</span>
+                        }
+                        <span class="cov0" title="0">if index == 0 </span><span class="cov0" title="0">{
+                                result = "Список " + name + " пуст"
+                        }</span>
+                        <span class="cov0" title="0">return result</span>
+                }
+                <span class="cov0" title="0">return "Список не найден"</span>
+
+        } else<span class="cov0" title="0"> if command == "TPRINT" &amp;&amp; len(tokens) == 2 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                if tree, exists := db.trees[name]; exists </span><span class="cov0" title="0">{
+                        result := "Красно-черное дерево " + name + ":\n"
+                        result += fmt.Sprintf("Размер: %d\n", tree.Size())
+                        result += fmt.Sprintf("Высота: %d\n", tree.GetHeight())
+
+                        inOrder := tree.InOrder()
+                        if len(inOrder) &gt; 0 </span><span class="cov0" title="0">{
+                                result += "In-order обход: "
+                                for i, val := range inOrder </span><span class="cov0" title="0">{
+                                        if i &gt; 0 </span><span class="cov0" title="0">{
+                                                result += ", "
+                                        }</span>
+                                        <span class="cov0" title="0">result += strconv.Itoa(val)</span>
+                                }
+                                <span class="cov0" title="0">result += "\n"</span>
+                        } else<span class="cov0" title="0"> {
+                                result += "Дерево пустое\n"
+                        }</span>
+                        <span class="cov0" title="0">return result</span>
+                }
+                <span class="cov0" title="0">return "Дерево не найдено"</span>
+
+        } else<span class="cov0" title="0"> if command == "QPRINT" &amp;&amp; len(tokens) == 2 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                if queue, exists := db.queues[name]; exists </span><span class="cov0" title="0">{
+                        result := "Очередь " + name + ":\n"
+                        result += fmt.Sprintf("Размер: %d\n", queue.Size())
+
+                        if queue.IsEmpty() </span><span class="cov0" title="0">{
+                                result += "Очередь пуста\n"
+                        }</span> else<span class="cov0" title="0"> {
+                                result += "Содержимое (от головы к хвосту):\n"
+                                current := queue.GetHead()
+                                index := 0
+                                for current != nil </span><span class="cov0" title="0">{
+                                        result += fmt.Sprintf("[%d]: %s\n", index, current.GetData())
+                                        current = current.GetNext()
+                                        index++
+                                }</span>
+                        }
+                        <span class="cov0" title="0">return result</span>
+                }
+                <span class="cov0" title="0">return "Очередь не найдена"</span>
+
+        } else<span class="cov0" title="0"> if command == "SPRINT" &amp;&amp; len(tokens) == 2 </span><span class="cov0" title="0">{
+                name := tokens[1]
+                if stack, exists := db.stacks[name]; exists </span><span class="cov0" title="0">{
+                        result := "Стек " + name + ":\n"
+                        result += fmt.Sprintf("Размер: %d\n", stack.Size())
+
+                        if stack.IsEmpty() </span><span class="cov0" title="0">{
+                                result += "Стек пуст\n"
+                        }</span> else<span class="cov0" title="0"> {
+                                result += "Содержимое (сверху вниз):\n"
+                                current := stack.GetHead()
+                                index := 0
+                                for current != nil </span><span class="cov0" title="0">{
+                                        result += fmt.Sprintf("[%d]: %s\n", index, current.GetData())
+                                        current = current.GetNext()
+                                        index++
+                                }</span>
+                        }
+                        <span class="cov0" title="0">return result</span>
+                }
+                <span class="cov0" title="0">return "Стек не найден"</span>
+
+        } else<span class="cov0" title="0"> {
+                return "Ошибка, неизвестная команда или неправильные аргументы"
+        }</span>
+}
+
+func printUsage() <span class="cov0" title="0">{
+        fmt.Println("Использование: ./lab3 --file &lt;имя_файла&gt; --mode &lt;text|binary&gt; [--query '&lt;команда&gt;']")
+        fmt.Println()
+
+        fmt.Println("МАССИВЫ:")
+        fmt.Println("  MCREATE &lt;имя&gt;                          - Создать массив")
+        fmt.Println("  MSIZE &lt;имя&gt;                            - Получить размер массива")
+        fmt.Println("  MPUSHEND &lt;имя&gt; &lt;значение&gt;              - Добавить в конец массива")
+        fmt.Println("  MPUSH &lt;имя&gt; &lt;индекс&gt; &lt;значение&gt;        - Добавить по индексу")
+        fmt.Println("  MDEL &lt;имя&gt; &lt;индекс&gt;                    - Удалить по индексу")
+        fmt.Println("  MSWAP &lt;имя&gt; &lt;значение&gt; &lt;индекс&gt;        - Заменить элемент по индексу")
+        fmt.Println("  MGET &lt;имя&gt; &lt;индекс&gt;                    - Получить элемент по индексу")
+        fmt.Println("  MPRINT &lt;имя&gt;                           - Вывести массив")
+        fmt.Println()
+
+        fmt.Println("ОДНОСВЯЗНЫЕ СПИСКИ:")
+        fmt.Println("  FCREATE &lt;имя&gt; &lt;значение&gt;               - Создать список")
+        fmt.Println("  FGETINDEX &lt;имя&gt; &lt;индекс&gt;               - Получить значение по индексу")
+        fmt.Println("  FGETDATA &lt;имя&gt; &lt;значение&gt;              - Найти узел по значению")
+        fmt.Println("  FADDTAIL &lt;имя&gt; &lt;значение&gt;              - Добавить в конец")
+        fmt.Println("  FADDHEAD &lt;имя&gt; &lt;значение&gt;              - Добавить в начало")
+        fmt.Println("  FADDAFTERINDEX &lt;имя&gt; &lt;индекс&gt; &lt;знач&gt;   - Добавить после индекса")
+        fmt.Println("  FADDBEFOREINDEX &lt;имя&gt; &lt;индекс&gt; &lt;знач&gt;  - Добавить до индекса")
+        fmt.Println("  FDELTAIL &lt;имя&gt;                         - Удалить хвост")
+        fmt.Println("  FDELHEAD &lt;имя&gt;                         - Удалить голову")
+        fmt.Println("  FPRINT &lt;имя&gt;                           - Вывести список")
+        fmt.Println()
+
+        fmt.Println("ДВУСВЯЗНЫЕ СПИСКИ:")
+        fmt.Println("  LCREATE &lt;имя&gt; &lt;значение&gt;               - Создать список")
+        fmt.Println("  LGETINDEX &lt;имя&gt; &lt;индекс&gt;               - Получить значение по индексу")
+        fmt.Println("  LADDTAIL &lt;имя&gt; &lt;значение&gt;              - Добавить в конец")
+        fmt.Println("  LADDHEAD &lt;имя&gt; &lt;значение&gt;              - Добавить в начало")
+        fmt.Println("  LDELTAIL &lt;имя&gt;                         - Удалить хвост")
+        fmt.Println("  LDELHEAD &lt;имя&gt;                         - Удалить голову")
+        fmt.Println("  LPRINT &lt;имя&gt;                           - Вывести список")
+        fmt.Println()
+
+        fmt.Println("ОЧЕРЕДИ:")
+        fmt.Println("  QCREATE &lt;имя&gt; &lt;значение&gt;               - Создать очередь")
+        fmt.Println("  QPUSH &lt;имя&gt; &lt;значение&gt;                 - Добавить в очередь")
+        fmt.Println("  QPOP &lt;имя&gt;                             - Извлечь из очереди")
+        fmt.Println("  QPRINT &lt;имя&gt;                           - Вывести очередь")
+        fmt.Println()
+
+        fmt.Println("СТЕКИ:")
+        fmt.Println("  SCREATE &lt;имя&gt; &lt;значение&gt;               - Создать стек")
+        fmt.Println("  SPUSH &lt;имя&gt; &lt;значение&gt;                 - Добавить в стек")
+        fmt.Println("  SPOP &lt;имя&gt;                             - Извлечь из стека")
+        fmt.Println("  SPRINT &lt;имя&gt;                           - Вывести стек")
+        fmt.Println()
+
+        fmt.Println("КРАСНО-ЧЕРНЫЕ ДЕРЕВЬЯ:")
+        fmt.Println("  TADD &lt;имя&gt; &lt;значение&gt;                  - Добавить в дерево")
+        fmt.Println("  TDEL &lt;имя&gt; &lt;значение&gt;                  - Удалить из дерева")
+        fmt.Println("  TFIND &lt;имя&gt; &lt;значение&gt;                 - Найти в дереве")
+        fmt.Println("  TPRINT &lt;имя&gt;                           - Вывести дерево")
+        fmt.Println()
+
+        fmt.Println("ХЭШ-ТАБЛИЦЫ С ЦЕПОЧКАМИ:")
+        fmt.Println("  CHAINHASH_CREATE &lt;имя&gt; &lt;размер&gt;        - создать хэш-таблицу")
+        fmt.Println("  CHAINHASH_INSERT &lt;имя&gt; &lt;кл&gt; &lt;зн&gt;       - добавить элемент")
+        fmt.Println("  CHAINHASH_REMOVE &lt;имя&gt; &lt;ключ&gt;          - удалить элемент")
+        fmt.Println("  CHAINHASH_FIND &lt;имя&gt; &lt;ключ&gt;            - найти элемент")
+        fmt.Println("  CHAINHASH_PRINT &lt;имя&gt;                  - вывести таблицу")
+        fmt.Println()
+
+        fmt.Println("ХЭШ-ТАБЛИЦЫ СО СВОБОДНОЙ АДРЕСАЦИЕЙ:")
+        fmt.Println("  FREEHASH_CREATE &lt;имя&gt; &lt;размер&gt;         - создать хэш-таблицу")
+        fmt.Println("  FREEHASH_INSERT &lt;имя&gt; &lt;кл&gt; &lt;зн&gt;        - добавить элемент")
+        fmt.Println("  FREEHASH_REMOVE &lt;имя&gt; &lt;ключ&gt;           - удалить элемент")
+        fmt.Println("  FREEHASH_FIND &lt;имя&gt; &lt;ключ&gt;             - найти элемент")
+        fmt.Println("  FREEHASH_PRINT &lt;имя&gt;                   - вывести таблицу")
+        fmt.Println()
+
+        fmt.Println("Примеры:")
+        fmt.Println("  ./lab3 --file data.txt --mode text --query 'MCREATE myarray'")
+        fmt.Println("  ./lab3 --file data.bin --mode binary --query 'MPUSHEND myarray value1'")
+        fmt.Println("  ./lab3 --file data.txt --mode text --query 'CHAINHASH_CREATE mychain 10'")
+}</span>
+
+func main() <span class="cov0" title="0">{
+        args := os.Args[1:]
+        var filename, modeStr, query string
+        mode := TEXT
+
+        for i := 0; i &lt; len(args); i++ </span><span class="cov0" title="0">{
+                arg := args[i]
+                switch arg </span>{
+                case "--file":<span class="cov0" title="0">
+                        if i+1 &lt; len(args) </span><span class="cov0" title="0">{
+                                filename = args[i+1]
+                                i++
+                        }</span>
+                case "--mode":<span class="cov0" title="0">
+                        if i+1 &lt; len(args) </span><span class="cov0" title="0">{
+                                modeStr = args[i+1]
+                                switch modeStr </span>{
+                                case "binary":<span class="cov0" title="0">
+                                        mode = BINARY</span>
+                                case "text":<span class="cov0" title="0">
+                                        mode = TEXT</span>
+                                default:<span class="cov0" title="0">
+                                        fmt.Println("Ошибка: неверный режим. Используйте 'text' или 'binary'")
+                                        os.Exit(1)</span>
+                                }
+                                <span class="cov0" title="0">i++</span>
+                        }
+                case "--query":<span class="cov0" title="0">
+                        if i+1 &lt; len(args) </span><span class="cov0" title="0">{
+                                query = args[i+1]
+                                i++
+                        }</span>
+                case "--help":<span class="cov0" title="0">
+                        printUsage()
+                        os.Exit(0)</span>
+                }
+        }
+
+        <span class="cov0" title="0">if filename == "" || modeStr == "" </span><span class="cov0" title="0">{
+                printUsage()
+                os.Exit(1)
+        }</span>
+
+        <span class="cov0" title="0">db := NewDatabase(filename, mode)
+        db.LoadFromFile()
+
+        if query != "" </span><span class="cov0" title="0">{
+                result := db.ExecuteQuery(query)
+                if result != "" </span><span class="cov0" title="0">{
+                        fmt.Println(result)
+                }</span>
+                <span class="cov0" title="0">db.SaveToFile()</span>
+        } else<span class="cov0" title="0"> {
+                fmt.Printf("База данных загружена. Режим: %s\n", modeStr)
+                fmt.Println("Введите команды (EXIT для выхода):")
+
+                scanner := bufio.NewScanner(os.Stdin)
+                for </span><span class="cov0" title="0">{
+                        fmt.Print("&gt; ")
+                        if !scanner.Scan() </span><span class="cov0" title="0">{
+                                break</span>
+                        }
+
+                        <span class="cov0" title="0">input := scanner.Text()
+                        if input == "EXIT" </span><span class="cov0" title="0">{
+                                break</span>
+                        }
+
+                        <span class="cov0" title="0">result := db.ExecuteQuery(input)
+                        if result != "" </span><span class="cov0" title="0">{
+                                fmt.Println(result)
+                        }</span>
+                }
+
+                <span class="cov0" title="0">db.SaveToFile()</span>
+        }
+}
+
+/*
+ЛИНТЕРЫ:
+1) gofmt -d *.go
+gofmt -w *.go - если есть ошибки
+2) go vet -all ./...
+3) golangci-lint run ./...
+*/
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
